@@ -2339,47 +2339,7 @@
     }
 
 
-    .orb-head-row {
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap;
-    }
-    .orb-hub-seg {
-      display: inline-flex; align-items: center; padding: 3px;
-      background: var(--bg-sub, #F5F6F5); border-radius: 999px;
-      border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
-    }
-    .orb-hub-btn {
-      appearance: none; border: 0; background: transparent; cursor: pointer;
-      font: inherit; font-size: 12px; font-weight: 600; color: var(--muted);
-      padding: 6px 13px; border-radius: 999px; white-space: nowrap;
-      transition: background .18s ease, color .18s ease, box-shadow .18s ease;
-    }
-    .orb-hub-btn:hover { color: var(--text); }
-    .orb-hub-btn[aria-pressed="true"] {
-      background: #ffffff; color: #171817; font-weight: 800;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    }
-
-    /* 시안 1: 정원형 화이트 더블링 텍스트 허브 */
-    .orb-core.is-circle {
-      width: 158px; height: 158px; padding: 18px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 122, 0, 0.48);
-      box-shadow: 0 0 0 10px rgba(255, 122, 0, 0.045),
-                  0 12px 30px rgba(15, 18, 15, 0.06);
-    }
-    .orb-core.is-circle::after {
-      content: ""; position: absolute; inset: 7px; border-radius: 999px;
-      border: 1px dashed rgba(23, 24, 23, 0.15); pointer-events: none;
-    }
-    .orb-core-eyebrow {
-      font-size: 12px; font-weight: 800; color: #E55204; letter-spacing: -0.01em;
-      margin-bottom: 5px; line-height: 1.2;
-    }
-    .orb-core-main {
-      font-size: 20px; font-weight: 800; color: #171817; letter-spacing: -0.03em; line-height: 1.22;
-    }
-
-    /* 시안 2: 캡슐형 텍스트 허브 */
+    /* 중앙 허브: 캡슐형 텍스트 허브 (매경 뉴스 IP / 콘텐츠 사업) */
     .orb-core.is-pill {
       padding: 20px 38px;
       border: 1.2px solid rgba(23, 24, 23, 0.14);
@@ -2389,29 +2349,8 @@
       display: inline-flex; align-items: center; gap: 5px;
       font-size: 12px; font-weight: 700; color: #E55204;
     }
-
-    /* 시안 3: 매경비즈 로고 + 콘텐츠 사업 결합 허브 */
-    .orb-core.is-mkbiz {
-      padding: 20px 36px 18px;
-      border: 1.2px solid rgba(23, 24, 23, 0.14);
-      gap: 8px;
-    }
-    .orb-core.is-mkbiz img {
-      height: 21px; width: auto;
-    }
-    .orb-core-biztag {
-      font-size: 12px; font-weight: 700; color: #525752;
-      padding-top: 7px; border-top: 1px solid rgba(23, 24, 23, 0.09);
-      width: 100%; text-align: center; white-space: nowrap;
-    }
-    .orb-core-biztag b { color: #E55204; font-weight: 800; }
-
-    @media (max-width: 1024px) {
-      .orb-core.is-circle { width: 146px; height: 146px; padding: 14px; }
-    }
-    @media (max-width: 640px) {
-      .orb-hub-seg { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .orb-hub-btn { text-align: center; padding: 7px 4px; font-size: 11.5px; }
+    .orb-core-main {
+      font-size: 20px; font-weight: 800; color: #171817; letter-spacing: -0.03em; line-height: 1.22;
     }
 
     /* Section 4: 다른 사업 영역 둘러보기 (Prev / Next) */
@@ -4841,51 +4780,6 @@ function resetOrbitNode() {
   stage.querySelectorAll(".orb-sat, .orb-spoke-active").forEach(el => el.classList.remove("is-on"));
 }
 
-const VALID_ORB_HUBS = new Set(["circle", "pill", "mkbiz"]);
-let currentOrbHubMode = (() => {
-  const q = new URLSearchParams(location.search).get("hub");
-  if (VALID_ORB_HUBS.has(q)) return q;
-  try {
-    const saved = localStorage.getItem("mkbiz.content.hub.mode");
-    if (VALID_ORB_HUBS.has(saved)) return saved;
-  } catch {}
-  return "circle";
-})();
-
-function getMkbizLogoSrc() {
-  return document.querySelector(".brand-home img")?.getAttribute("src") || MK_DAILY_LOGO_SRC;
-}
-
-function renderOrbCoreInner() {
-  if (currentOrbHubMode === "pill") {
-    return `
-      <span class="orb-core-subpill">매경 뉴스 IP</span>
-      <strong class="orb-core-main">콘텐츠 사업</strong>`;
-  }
-  if (currentOrbHubMode === "mkbiz") {
-    return `
-      <img src="${getMkbizLogoSrc()}" alt="매경비즈" decoding="async" />
-      <span class="orb-core-biztag"><b>콘텐츠 사업</b> · 매경 뉴스 IP</span>`;
-  }
-  return `
-    <span class="orb-core-eyebrow">매경 뉴스 IP</span>
-    <strong class="orb-core-main">콘텐츠 사업</strong>`;
-}
-
-function switchOrbHubMode(mode) {
-  if (!VALID_ORB_HUBS.has(mode)) return;
-  currentOrbHubMode = mode;
-  try { localStorage.setItem("mkbiz.content.hub.mode", mode); } catch {}
-  const core = document.getElementById("orb-core");
-  if (core) {
-    core.className = "orb-core is-" + mode;
-    core.innerHTML = renderOrbCoreInner();
-  }
-  document.querySelectorAll(".orb-hub-btn").forEach(btn => {
-    btn.setAttribute("aria-pressed", String(btn.dataset.hubmode === mode));
-  });
-}
-
 function renderContentIpFlowSection() {
   const cx = 500, cy = 270;
   const spokes = CONTENT_ORBIT_NODES.map((n, i) => `
@@ -4896,16 +4790,9 @@ function renderContentIpFlowSection() {
   return `
     <section class="orb-sec" id="bdx-ip-flow" tabindex="-1" aria-labelledby="ipf-sec-title">
       <div class="container-mk">
-        <div class="bdx-head orb-head-row ed-float">
-          <div>
-            <h2 class="sec-h2 m-0" id="ipf-sec-title">콘텐츠사업 IP 비즈니스 밸류체인</h2>
-            <p class="cnt-faq-lead">매경비즈 콘텐츠사업은 매일경제의 원천 뉴스 자산을 바탕으로 유통·AI 데이터·저작권·해외 제휴·시상까지 모든 뉴스 콘텐츠 비즈니스를 하나로 연결합니다.</p>
-          </div>
-          <div class="orb-hub-seg" role="group" aria-label="중앙 허브 디자인 시안 비교">
-            <button type="button" class="orb-hub-btn" data-hubmode="circle" aria-pressed="${currentOrbHubMode === "circle"}" onclick="switchOrbHubMode('circle')">시안 1 · 원형 텍스트</button>
-            <button type="button" class="orb-hub-btn" data-hubmode="pill" aria-pressed="${currentOrbHubMode === "pill"}" onclick="switchOrbHubMode('pill')">시안 2 · 캡슐 텍스트</button>
-            <button type="button" class="orb-hub-btn" data-hubmode="mkbiz" aria-pressed="${currentOrbHubMode === "mkbiz"}" onclick="switchOrbHubMode('mkbiz')">시안 3 · 매경비즈 로고</button>
-          </div>
+        <div class="bdx-head ed-float">
+          <h2 class="sec-h2 m-0" id="ipf-sec-title">콘텐츠사업 IP 비즈니스 밸류체인</h2>
+          <p class="cnt-faq-lead">매경비즈 콘텐츠사업은 매일경제의 원천 뉴스 자산을 바탕으로 유통·AI 데이터·저작권·해외 제휴·시상까지 모든 뉴스 콘텐츠 비즈니스를 하나로 연결합니다.</p>
         </div>
 
         <div class="orb-canvas ed-float" onmouseleave="resetOrbitNode()">
@@ -4916,8 +4803,9 @@ function renderContentIpFlowSection() {
               ${spokes}
             </svg>
 
-            <div class="orb-core is-${currentOrbHubMode}" id="orb-core">
-              ${renderOrbCoreInner()}
+            <div class="orb-core is-pill" id="orb-core">
+              <span class="orb-core-subpill">매경 뉴스 IP</span>
+              <strong class="orb-core-main">콘텐츠 사업</strong>
             </div>
 
             ${CONTENT_ORBIT_NODES.map((n, i) => `
