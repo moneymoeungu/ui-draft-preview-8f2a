@@ -1667,6 +1667,447 @@
       .pr-mode-btn { padding: 7px 6px; font-size: 11.5px; text-align: center; white-space: nowrap; }
     }
 
+
+    /* ===== 심플 화이트 에디토리얼(홍보·마케팅) & 방사형 허브 인포그래픽(콘텐츠) ===== */
+    .ed-float.reveal-pending {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    .ed-float.scroll-arrive {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity .72s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
+                  transform .72s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms);
+    }
+
+    /* 홍보·마케팅 전체 화이트 톤 통일 (회색 배경/박스 제거) */
+    .pr-white-page .bda-hero,
+    .pr-white-page .cnt-sec,
+    .pr-white-page .pr-why-sec,
+    .pr-white-page .bdn {
+      background: var(--bg);
+    }
+    .pr-white-page .bd-chips > span {
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .pr-white-page .bdn-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    /* 홍보·마케팅: 확정된 5단계 연속 플로우 (화이트 미니멀, 주황 작은 솔루션 글씨 제거) */
+    .pr5-rail {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      position: relative;
+    }
+    .pr5-card {
+      position: relative;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--text);
+      border-radius: 0 0 12px 12px;
+      padding: 22px 18px 20px;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .pr5-card:hover {
+      border-color: var(--accent);
+      border-top-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .pr5-num {
+      font-family: "Montserrat", var(--guide-font, "Pretendard"), sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px; font-weight: 800; color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    .pr5-card h4 {
+      margin: 0; font-size: 16px; font-weight: 800;
+      letter-spacing: -0.025em; line-height: 1.36; color: var(--text);
+    }
+    .pr5-card p {
+      margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--muted);
+    }
+    .pr5-arrow {
+      position: absolute; right: -15px; top: 50%; transform: translateY(-50%); z-index: 2;
+      width: 22px; height: 22px; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--line);
+      color: var(--accent); display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    /* 02 통합 미디어 홍보 (회색 박스 제거 -> 깔끔한 화이트 헤어라인 구조) */
+    .pr-media-clean {
+      padding: 38px 0 6px;
+      display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+      gap: 24px 56px; align-items: start;
+      scroll-margin-top: 100px;
+    }
+    .pr-media-clean-right {
+      padding-left: 22px;
+      border-left: 2px solid var(--line);
+      transition: border-color .2s ease;
+    }
+    .pr-media-clean:hover .pr-media-clean-right {
+      border-left-color: var(--accent);
+    }
+    .pr-media-clean-right h4 {
+      margin: 0 0 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text);
+    }
+    .pr-media-clean-right p {
+      margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--muted);
+    }
+    .pr-media-clean-tags {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+    }
+    .pr-media-clean-tags span {
+      font-size: 12px; font-weight: 600; color: var(--text);
+      background: var(--bg); border: 1px solid var(--line);
+      padding: 5px 12px; border-radius: 999px;
+    }
+
+    /* 홍보·마케팅 하단: [매일경제 매체를 선택하는 이유] — AI 티 없는 심플 화이트 에디토리얼 */
+    .pr-why-sec {
+      padding: 88px 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      scroll-margin-top: 80px;
+    }
+    .pr-reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 2px solid var(--text);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .pr-reason-col {
+      padding: 32px 28px 30px;
+      border-right: 1px solid var(--line);
+    }
+    .pr-reason-col:first-child { padding-left: 0; }
+    .pr-reason-col:last-child { border-right: 0; padding-right: 0; }
+    .pr-reason-num {
+      display: block;
+      font-family: "Montserrat", var(--guide-font, "Pretendard"), sans-serif;
+      font-size: 12.5px; font-weight: 700; color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .pr-reason-col h3 {
+      margin: 0 0 10px; font-size: 21px; font-weight: 800;
+      letter-spacing: -0.03em; color: var(--text);
+    }
+    .pr-reason-col p {
+      margin: 0; font-size: 15px; line-height: 1.72; color: var(--muted);
+    }
+    .pr-reason-col p strong {
+      color: var(--text); font-weight: 700;
+    }
+
+    /* 그 아래: AI 검색 등장 언론사 1위 + 심플 모션 바 차트 (화이트 배경) */
+    .pr-citation-row {
+      padding: 52px 0 48px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 36px 64px;
+      align-items: center;
+    }
+    .pr-citation-copy h3 {
+      margin: 0 0 16px;
+      font-size: clamp(22px, 2.35vw, 28px);
+      font-weight: 800; line-height: 1.38; letter-spacing: -0.032em;
+      color: var(--text);
+    }
+    .pr-citation-copy h3 em {
+      font-style: normal; color: var(--accent);
+    }
+    .pr-citation-copy p {
+      margin: 0; font-size: 15px; line-height: 1.78; color: var(--muted);
+    }
+
+    .pr-chart-minimal {
+      background: var(--bg);
+      border-top: 1.5px solid var(--text);
+      padding-top: 18px;
+    }
+    .pr-chart-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .pr-chart-head strong {
+      font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: var(--text);
+    }
+    .pr-chart-head span {
+      font-size: 12.5px; color: var(--muted); font-weight: 500;
+    }
+    .pr-chart-rows {
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .pr-chart-item {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr) 68px;
+      align-items: center; gap: 14px;
+    }
+    .pr-chart-name {
+      font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap;
+    }
+    .pr-chart-item.is-mk .pr-chart-name {
+      font-size: 15px; font-weight: 800; color: var(--text);
+    }
+    .pr-chart-track {
+      height: 14px; border-radius: 999px;
+      background: color-mix(in srgb, var(--line) 42%, transparent);
+      overflow: hidden;
+    }
+    .pr-chart-item.is-mk .pr-chart-track {
+      height: 20px;
+    }
+    .pr-chart-fill {
+      height: 100%; width: var(--bar-w, 0%);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--muted) 34%, var(--line));
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 1.08s cubic-bezier(.16, 1, .3, 1) var(--bar-delay, 0ms);
+    }
+    .pr-chart-item.is-mk .pr-chart-fill {
+      background: linear-gradient(90deg, #FF7A00 0%, #E55204 100%);
+    }
+    .pr-chart-minimal.is-inview .pr-chart-fill {
+      transform: scaleX(1);
+    }
+    .pr-chart-num {
+      text-align: right;
+      font-family: "Montserrat", var(--guide-font, "Pretendard"), sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: 14.5px; font-weight: 700; color: var(--muted);
+    }
+    .pr-chart-item.is-mk .pr-chart-num {
+      font-size: 19px; font-weight: 800; color: var(--accent);
+    }
+    .pr-chart-foot {
+      margin: 18px 0 0; padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px; line-height: 1.58; color: var(--muted);
+    }
+
+    .pr-white-cta {
+      margin-top: 36px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px 30px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .pr-white-cta strong {
+      display: block; font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 4px;
+    }
+    .pr-white-cta p {
+      margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6;
+    }
+
+    /* ===== 콘텐츠 사업: 방사형(Radial Orbit) 뉴스 IP 밸류체인 다이어그램 (카드 나열 탈피 · 영문 배제) ===== */
+    .orb-sec {
+      padding: 88px 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 80px;
+    }
+    .orb-canvas {
+      margin-top: 28px;
+      border-top: 2px solid var(--text);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      padding: 24px 0 22px;
+    }
+    .orb-stage {
+      position: relative;
+      width: 100%;
+      height: 490px;
+    }
+    .orb-svg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+    .orb-ring-outer {
+      fill: none;
+      stroke: color-mix(in srgb, var(--line) 85%, transparent);
+      stroke-width: 1;
+    }
+    .orb-ring-inner {
+      fill: none;
+      stroke: color-mix(in srgb, var(--accent) 28%, var(--line));
+      stroke-width: 1.2;
+      stroke-dasharray: 4 6;
+    }
+    .orb-spoke-base {
+      stroke: color-mix(in srgb, var(--line) 95%, transparent);
+      stroke-width: 1.5;
+      transition: stroke .22s ease, opacity .22s ease;
+    }
+    .orb-stage[data-active-node] .orb-spoke-base {
+      opacity: 0.35;
+    }
+    .orb-spoke-active {
+      stroke: #FF7A00;
+      stroke-width: 2.6;
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+    .orb-spoke-active.is-on {
+      opacity: 1;
+    }
+    .orb-spoke-flow {
+      stroke: #FF7A00;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-dasharray: 10 180;
+      animation: orb-pulse 2.8s linear infinite;
+    }
+    @keyframes orb-pulse {
+      from { stroke-dashoffset: 190; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* 중앙 원형 코어 허브 */
+    .orb-core {
+      position: absolute;
+      left: 50%; top: 55%;
+      transform: translate(-50%, -50%);
+      width: 174px; height: 174px;
+      border-radius: 999px;
+      background: #171817;
+      color: #ffffff;
+      border: 2px solid #FF7A00;
+      box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 9%, transparent),
+                  0 16px 36px rgba(23, 24, 23, 0.14);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 18px;
+      z-index: 3;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .orb-stage[data-active-node] .orb-core {
+      transform: translate(-50%, -50%) scale(1.03);
+      box-shadow: 0 0 0 16px color-mix(in srgb, var(--accent) 15%, transparent),
+                  0 18px 40px rgba(229, 82, 4, 0.22);
+    }
+    .orb-core-kicker {
+      font-size: 11.5px; font-weight: 700; color: #FF9838;
+      margin-bottom: 6px;
+    }
+    .orb-core strong {
+      font-size: 20px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; color: #fff;
+    }
+    .orb-core span {
+      margin-top: 8px; font-size: 12px; line-height: 1.4; color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* 주변 5대 방사형 위성 노드 (카드형 리스트가 아닌 궤도 캡슐 노드) */
+    .orb-sat {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      appearance: none;
+      background: var(--bg);
+      border: 1.5px solid var(--text);
+      border-radius: 999px;
+      padding: 12px 22px 12px 16px;
+      display: inline-flex; align-items: center; gap: 12px;
+      cursor: pointer; font: inherit; text-align: left; color: var(--text);
+      z-index: 2;
+      box-shadow: 0 6px 20px rgba(23, 24, 23, 0.05);
+      transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+    .orb-sat:hover,
+    .orb-sat.is-on {
+      border-color: var(--accent);
+      transform: translate(-50%, calc(-50% - 2px));
+      box-shadow: 0 10px 26px rgba(229, 82, 4, 0.14);
+    }
+    .orb-stage[data-active-node] .orb-sat:not(.is-on) {
+      opacity: 0.48;
+    }
+    .orb-sat-dot {
+      width: 32px; height: 32px; border-radius: 999px; flex: none;
+      background: var(--bg-sub);
+      border: 1px solid var(--line);
+      font-family: "Montserrat", var(--guide-font, "Pretendard"), sans-serif;
+      font-size: 12px; font-weight: 800; color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .orb-sat:hover .orb-sat-dot,
+    .orb-sat.is-on .orb-sat-dot {
+      background: linear-gradient(90deg, #FF7A00 0%, #E55204 100%);
+      color: #fff; border-color: transparent;
+    }
+    .orb-sat-txt strong {
+      display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.025em; color: var(--text); white-space: nowrap;
+    }
+    .orb-sat-txt span {
+      display: block; margin-top: 2px; font-size: 12.5px; color: var(--muted); white-space: nowrap;
+    }
+
+    /* 하단 한 줄 연결 설명 캡션 */
+    .orb-caption-bar {
+      margin-top: 12px; padding-top: 16px;
+      border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap;
+    }
+    .orb-caption-main {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-size: 14px; color: var(--muted); line-height: 1.6;
+    }
+    .orb-caption-main strong {
+      color: var(--text); font-weight: 800;
+    }
+    .orb-caption-dot {
+      width: 7px; height: 7px; border-radius: 999px; background: var(--accent); flex: none;
+    }
+    .orb-caption-link {
+      font-size: 13px; font-weight: 800; color: var(--accent); text-decoration: none; white-space: nowrap;
+    }
+    .orb-caption-link:hover { text-decoration: underline; }
+
+    @media (max-width: 1024px) {
+      .pr5-rail { grid-template-columns: 1fr; gap: 14px; }
+      .pr5-arrow {
+        right: auto; left: 50%; top: auto; bottom: -14px;
+        transform: translateX(-50%) rotate(90deg);
+      }
+      .pr-media-clean { grid-template-columns: 1fr; gap: 16px; }
+      .pr-reasons-grid { grid-template-columns: 1fr; }
+      .pr-reason-col, .pr-reason-col:first-child, .pr-reason-col:last-child {
+        padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--line);
+      }
+      .pr-reason-col:last-child { border-bottom: 0; }
+      .pr-citation-row { grid-template-columns: 1fr; gap: 28px; padding: 36px 0; }
+
+      /* 모바일 방사형 -> 중앙 허브 + 수직 연결 스파인 캡슐 */
+      .orb-stage {
+        height: auto;
+        display: flex; flex-direction: column; align-items: center; gap: 12px;
+        padding: 8px 0 4px;
+      }
+      .orb-svg { display: none; }
+      .orb-core {
+        position: relative; left: auto; top: auto; transform: none !important;
+        width: 152px; height: 152px; margin-bottom: 8px;
+      }
+      .orb-sat {
+        position: relative; left: auto !important; top: auto !important;
+        transform: none !important;
+        width: 100%; max-width: 420px; border-radius: 999px;
+      }
+      .orb-sat-txt strong, .orb-sat-txt span { white-space: normal; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orb-spoke-flow { animation: none; }
+      .pr-chart-fill { transition: none; transform: scaleX(1); }
+    }
+
     /* Section 4: 다른 사업 영역 둘러보기 (Prev / Next) */
     .bdn { padding: 80px 0; background: var(--bg-sub); border-bottom: 1px solid var(--line); }
     .bdn-head {
@@ -3534,353 +3975,138 @@ function connectDownloads(root) {
 }
 
 
-const CONTENT_IP_FLOW = {
-  businesses: [
-    {
-      no: "01",
-      key: "content-distribution",
-      title: "매경 뉴스 콘텐츠 유통·판매",
-      sub: "포털 뉴스 유통 · 증권사 HTS·MTS 실시간 공급",
-      badge: "유통 · 피드",
-      primaryTargets: [0],
-      secondaryTargets: [1],
-      summary: "주요 포털과 15개 이상 증권사 거래 플랫폼(HTS·MTS)에 실시간 경제·금융·증권 뉴스 피드를 공급합니다."
-    },
-    {
-      no: "02",
-      key: "news-supply",
-      title: "AI 활용 뉴스 데이터 판매",
-      sub: "AI 서비스 뉴스 데이터 활용 라이선싱 계약",
-      badge: "AI 라이선스",
-      primaryTargets: [1],
-      secondaryTargets: [0],
-      summary: "검색 및 생성형 AI 서비스가 신뢰할 수 있는 최신 답변을 생성할 수 있도록 정식 뉴스 데이터 활용 계약을 체결합니다."
-    },
-    {
-      no: "03",
-      key: "copyright",
-      title: "뉴스 저작권 관리",
-      sub: "온라인 저작권 모니터링 · 기사 단건 판매 허가",
-      badge: "저작권 · 허가",
-      primaryTargets: [2],
-      secondaryTargets: [4],
-      summary: "매경 기사의 무단 이용을 모니터링해 권리를 보호하고, 방송·출판·홈페이지·홍보물 활용을 위한 단건 사용 허가를 발급합니다."
-    },
-    {
-      no: "04",
-      key: "editorial-partnership",
-      title: "해외 뉴스 콘텐츠 제휴",
-      sub: "일본 최대 비즈니스 DB '닛케이텔레콤' 국내 독점 창구",
-      badge: "글로벌 DB",
-      primaryTargets: [3],
-      secondaryTargets: [2],
-      summary: "공식 독점 제휴를 통해 국내 기업·기관이 일본 최대 경제·기업 정보 플랫폼 '닛케이텔레콤'을 이용할 수 있도록 지원합니다."
-    },
-    {
-      no: "05",
-      key: "brand-awards",
-      title: "시상·브랜드 사업",
-      sub: "산업별 우수 기업·브랜드 시상 및 인증 프로젝트",
-      badge: "시상 · 브랜딩",
-      primaryTargets: [4],
-      secondaryTargets: [2],
-      summary: "매일경제의 공신력을 바탕으로 산업별 우수 기업과 브랜드 가치를 조명하는 시상·인증 프로그램을 기획·운영합니다."
-    }
-  ],
-  targets: [
-    {
-      cat: "PORTAL · FINANCE",
-      title: "주요 포털 · 15+ 증권사 HTS·MTS",
-      sub: "네이버·다음·MSN 및 국내 주요 증권사 투자 플랫폼",
-      summary: "포털 뉴스 서비스와 증권사 트레이딩 플랫폼 및 금융 AI 서비스에 검증된 경제·증시 뉴스를 실시간 연동합니다."
-    },
-    {
-      cat: "AI · SEARCH TECH",
-      title: "검색 · 생성형 AI 서비스 기업",
-      sub: "대화형 AI 답변 인용 · 검색 고도화 · 기업용 LLM",
-      summary: "생성형 AI 검색과 기업용 AI 에이전트가 출처가 명확한 최신 경제 뉴스 데이터를 적법하게 활용하도록 연결합니다."
-    },
-    {
-      cat: "ENTERPRISE · MEDIA",
-      title: "일반 기업 · 공공기관 · 방송·출판",
-      sub: "홈페이지·유튜브·사내 인트라넷·도서·브로슈어 인용",
-      summary: "기업·기관의 대내외 홍보물부터 방송·출판물까지 목적별 정식 저작권 허가와 글로벌 비즈니스 DB를 제공합니다."
-    },
-    {
-      cat: "GLOBAL STRATEGY",
-      title: "해외 진출 기업 · 전략·리서치 조직",
-      sub: "일본 시장·산업 동향 및 현지 기업 신용·인사 조사",
-      summary: "일본 진출 및 글로벌 공급망 분석이 필요한 전략·해외영업 조직에 닛케이텔레콤 유료 멤버십 환경을 제공합니다."
-    },
-    {
-      cat: "BRAND · INDUSTRY",
-      title: "산업별 선도 기업 · 브랜드 마케팅",
-      sub: "매경 시상 타이틀 획득 · 대외 브랜드 신뢰도 제고",
-      summary: "수상·선정 타이틀과 적법한 보도 콘텐츠 활용을 결합해 기업과 브랜드의 대외 공신력을 높입니다."
-    }
-  ]
-};
+const CONTENT_ORBIT_NODES = [
+  {
+    no: "01",
+    key: "copyright",
+    x: 500, y: 74,
+    target: "기업 · 방송 · 출판",
+    role: "저작권 모니터링 및 단건 사용 허가",
+    dept: "뉴스 저작권 관리",
+    desc: "온라인 무단 이용 모니터링으로 저작권을 보호하고, 방송·출판·기업 홍보물의 적법한 기사 이용 허가를 발급합니다."
+  },
+  {
+    no: "02",
+    key: "content-distribution",
+    x: 185, y: 192,
+    target: "포털 · 15+ 증권사 플랫폼",
+    role: "실시간 경제·금융 뉴스 피드 공급",
+    dept: "매경 뉴스 콘텐츠 유통·판매",
+    desc: "네이버·다음·MSN 등 주요 포털과 15개 이상 증권사 HTS·MTS에 실시간 경제·증시 뉴스를 공급합니다."
+  },
+  {
+    no: "03",
+    key: "editorial-partnership",
+    x: 815, y: 192,
+    target: "글로벌 진출 · 리서치",
+    role: "닛케이텔레콤 국내 공식 독점 창구",
+    dept: "해외 뉴스 콘텐츠 제휴",
+    desc: "일본 최대 비즈니스 정보 플랫폼 '닛케이텔레콤'의 국내 유일 공식 제휴 창구로서 해외 산업·기업 조사를 지원합니다."
+  },
+  {
+    no: "04",
+    key: "news-supply",
+    x: 195, y: 392,
+    target: "검색 · 생성형 AI 서비스",
+    role: "AI 답변 생성용 뉴스 데이터 계약",
+    dept: "AI 활용 뉴스 데이터 판매",
+    desc: "검색 및 생성형 AI 서비스가 신뢰할 수 있는 최신 답변을 생성하도록 정식 뉴스 데이터 활용 라이선싱을 체결합니다."
+  },
+  {
+    no: "05",
+    key: "brand-awards",
+    x: 805, y: 392,
+    target: "산업계 우수 기업 · 브랜드",
+    role: "산업별 시상 및 브랜드 가치 조명",
+    dept: "시상·브랜드 사업",
+    desc: "분야별 우수 기업과 브랜드의 경쟁력을 발굴·시상하고 대외 공신력을 높이는 브랜딩 프로그램을 운영합니다."
+  }
+];
 
-function setIpFlow(type, index) {
-  const board = document.getElementById("ipf-board");
-  if (!board) return;
-  board.dataset.focused = "true";
+function focusOrbitNode(idx) {
+  const stage = document.getElementById("orb-stage");
+  if (!stage) return;
+  const node = CONTENT_ORBIT_NODES[idx];
+  if (!node) return;
+  stage.setAttribute("data-active-node", String(idx));
+  stage.querySelectorAll(".orb-sat").forEach((el, i) => el.classList.toggle("is-on", i === idx));
+  stage.querySelectorAll(".orb-spoke-active").forEach((el, i) => el.classList.toggle("is-on", i === idx));
 
-  const bizNodes = board.querySelectorAll("[data-ipf-biz]");
-  const tgtNodes = board.querySelectorAll("[data-ipf-tgt]");
-  const leftActives = board.querySelectorAll("[data-ipf-left]");
-  const leftPulses = board.querySelectorAll("[data-ipf-left-pulse]");
-  const rightEdges = board.querySelectorAll("[data-ipf-right]");
-  const rightPulses = board.querySelectorAll("[data-ipf-right-pulse]");
-
-  bizNodes.forEach(el => el.classList.remove("is-active", "is-related"));
-  tgtNodes.forEach(el => {
-    el.classList.remove("is-active", "is-related");
-    const badge = el.querySelector(".ipf-node-badge");
-    if (badge) badge.textContent = "활용 접점";
-  });
-  leftActives.forEach(el => el.classList.remove("is-on"));
-  leftPulses.forEach(el => el.classList.remove("is-on"));
-  rightEdges.forEach(el => el.classList.remove("is-on"));
-  rightPulses.forEach(el => el.classList.remove("is-on"));
-
-  const liveTag = document.getElementById("ipf-live-tag");
-  const liveText = document.getElementById("ipf-live-text");
-  const liveJump = document.getElementById("ipf-live-jump");
-
-  if (type === "biz") {
-    const b = CONTENT_IP_FLOW.businesses[index];
-    if (!b) return;
-    bizNodes[index]?.classList.add("is-active");
-    board.querySelector(`[data-ipf-left="${index}"]`)?.classList.add("is-on");
-    board.querySelector(`[data-ipf-left-pulse="${index}"]`)?.classList.add("is-on");
-
-    b.primaryTargets.forEach(tIdx => {
-      const tEl = tgtNodes[tIdx];
-      if (tEl) {
-        tEl.classList.add("is-active");
-        const badge = tEl.querySelector(".ipf-node-badge");
-        if (badge) badge.textContent = "주력 연결";
-      }
-      board.querySelector(`[data-ipf-right="${index}-${tIdx}"]`)?.classList.add("is-on");
-      board.querySelector(`[data-ipf-right-pulse="${index}-${tIdx}"]`)?.classList.add("is-on");
-    });
-
-    b.secondaryTargets.forEach(tIdx => {
-      const tEl = tgtNodes[tIdx];
-      if (tEl) {
-        tEl.classList.add("is-related");
-        const badge = tEl.querySelector(".ipf-node-badge");
-        if (badge) badge.textContent = "확장 연결";
-      }
-      board.querySelector(`[data-ipf-right="${index}-${tIdx}"]`)?.classList.add("is-on");
-    });
-
-    if (liveTag) liveTag.textContent = `${b.no} · ${b.title}`;
-    if (liveText) liveText.textContent = b.summary;
-    if (liveJump) {
-      liveJump.hidden = false;
-      liveJump.setAttribute("href", "#service-" + b.key);
-      liveJump.onclick = e => scrollToService(e, "service-" + b.key);
-    }
-  } else if (type === "target") {
-    const tgt = CONTENT_IP_FLOW.targets[index];
-    if (!tgt) return;
-    const tEl = tgtNodes[index];
-    if (tEl) {
-      tEl.classList.add("is-active");
-      const badge = tEl.querySelector(".ipf-node-badge");
-      if (badge) badge.textContent = "선택 고객군";
-    }
-    let firstKey = "";
-    CONTENT_IP_FLOW.businesses.forEach((b, bIdx) => {
-      const isPri = b.primaryTargets.includes(index);
-      const isSec = b.secondaryTargets.includes(index);
-      if (!isPri && !isSec) return;
-      if (!firstKey && isPri) firstKey = b.key;
-      bizNodes[bIdx]?.classList.add(isPri ? "is-active" : "is-related");
-      board.querySelector(`[data-ipf-left="${bIdx}"]`)?.classList.add("is-on");
-      if (isPri) board.querySelector(`[data-ipf-left-pulse="${bIdx}"]`)?.classList.add("is-on");
-      board.querySelector(`[data-ipf-right="${bIdx}-${index}"]`)?.classList.add("is-on");
-      if (isPri) board.querySelector(`[data-ipf-right-pulse="${bIdx}-${index}"]`)?.classList.add("is-on");
-    });
-    if (liveTag) liveTag.textContent = tgt.title;
-    if (liveText) liveText.textContent = tgt.summary;
-    if (liveJump) {
-      if (firstKey) {
-        liveJump.hidden = false;
-        liveJump.setAttribute("href", "#service-" + firstKey);
-        liveJump.onclick = e => scrollToService(e, "service-" + firstKey);
-      } else {
-        liveJump.hidden = true;
-      }
-    }
+  const capTitle = document.getElementById("orb-cap-title");
+  const capDesc = document.getElementById("orb-cap-desc");
+  const capLink = document.getElementById("orb-cap-link");
+  if (capTitle) capTitle.textContent = node.dept;
+  if (capDesc) capDesc.textContent = node.desc;
+  if (capLink) {
+    capLink.hidden = false;
+    capLink.setAttribute("href", "#service-" + node.key);
+    capLink.onclick = e => scrollToService(e, "service-" + node.key);
   }
 }
 
-function resetIpFlow() {
-  const board = document.getElementById("ipf-board");
-  if (!board) return;
-  board.dataset.focused = "false";
-  board.querySelectorAll("[data-ipf-biz], [data-ipf-tgt]").forEach(el => el.classList.remove("is-active", "is-related"));
-  board.querySelectorAll("[data-ipf-tgt] .ipf-node-badge").forEach(el => { el.textContent = "활용 접점"; });
-  board.querySelectorAll(".ipf-edge-active, .ipf-edge-pulse").forEach(el => el.classList.remove("is-on"));
-
-  const liveTag = document.getElementById("ipf-live-tag");
-  const liveText = document.getElementById("ipf-live-text");
-  const liveJump = document.getElementById("ipf-live-jump");
-  if (liveTag) liveTag.textContent = "전방위 연결 허브";
-  if (liveText) liveText.textContent = "매경 원천 뉴스 IP를 중심으로 5대 비즈니스 파트가 포털·금융·AI·일반기업·글로벌 고객을 하나로 연결합니다.";
-  if (liveJump) liveJump.hidden = true;
+function resetOrbitNode() {
+  const stage = document.getElementById("orb-stage");
+  if (!stage) return;
+  stage.removeAttribute("data-active-node");
+  stage.querySelectorAll(".orb-sat, .orb-spoke-active").forEach(el => el.classList.remove("is-on"));
+  const capTitle = document.getElementById("orb-cap-title");
+  const capDesc = document.getElementById("orb-cap-desc");
+  const capLink = document.getElementById("orb-cap-link");
+  if (capTitle) capTitle.textContent = "전방위 뉴스 비즈니스 허브";
+  if (capDesc) capDesc.textContent = "매경 원천 뉴스 콘텐츠를 중심으로 포털·금융·생성형 AI·일반 기업·글로벌 리서치까지 모든 비즈니스 접점을 연결합니다.";
+  if (capLink) capLink.hidden = true;
 }
 
-function renderContentIpFlowSection(b, appHref) {
-  const yCenters = [50, 150, 250, 350, 450];
-  const leftCurves = yCenters.map((y, i) => {
-    const d = `M 0 250 C 30 250, 34 ${y}, 64 ${y}`;
-    return `
-      <path class="ipf-edge-base" d="${d}" />
-      <path class="ipf-edge-active" data-ipf-left="${i}" d="${d}" />
-      <path class="ipf-edge-pulse" data-ipf-left-pulse="${i}" d="${d}" />`;
-  }).join("");
-
-  const rightCurves = CONTENT_IP_FLOW.businesses.map((biz, bIdx) => {
-    const y1 = yCenters[bIdx];
-    const pri = biz.primaryTargets.map(tIdx => {
-      const y2 = yCenters[tIdx];
-      const d = `M 0 ${y1} C 30 ${y1}, 34 ${y2}, 64 ${y2}`;
-      return `
-        <path class="ipf-edge-base" d="${d}" />
-        <path class="ipf-edge-active" data-ipf-right="${bIdx}-${tIdx}" d="${d}" />
-        <path class="ipf-edge-pulse" data-ipf-right-pulse="${bIdx}-${tIdx}" d="${d}" />`;
-    }).join("");
-    const sec = biz.secondaryTargets.map(tIdx => {
-      const y2 = yCenters[tIdx];
-      const d = `M 0 ${y1} C 30 ${y1}, 34 ${y2}, 64 ${y2}`;
-      return `
-        <path class="ipf-edge-sec-base" d="${d}" />
-        <path class="ipf-edge-active is-sec" data-ipf-right="${bIdx}-${tIdx}" d="${d}" />`;
-    }).join("");
-    return sec + pri;
-  }).join("");
+function renderContentIpFlowSection() {
+  const cx = 500, cy = 275;
+  const spokes = CONTENT_ORBIT_NODES.map((n, i) => `
+    <line class="orb-spoke-base" x1="${cx}" y1="${cy}" x2="${n.x}" y2="${n.y}" />
+    <line class="orb-spoke-flow" style="animation-delay:-${(i * 0.55).toFixed(2)}s" x1="${cx}" y1="${cy}" x2="${n.x}" y2="${n.y}" />
+    <line class="orb-spoke-active" x1="${cx}" y1="${cy}" x2="${n.x}" y2="${n.y}" />`).join("");
 
   return `
-    <section class="cnt-faq-sec ipf-sec" id="bdx-ip-flow" tabindex="-1" aria-labelledby="ipf-sec-title">
+    <section class="orb-sec" id="bdx-ip-flow" tabindex="-1" aria-labelledby="ipf-sec-title">
       <div class="container-mk">
-        <div class="ipf-head-wrap">
-          <div class="ipf-head-copy">
-            <span class="bd-eng cnt-en">NEWS IP BUSINESS ECOSYSTEM</span>
-            <h2 class="sec-h2 m-0" id="ipf-sec-title">매경 뉴스 IP 비즈니스 밸류체인</h2>
-            <p class="cnt-faq-lead">매경비즈 콘텐츠 사업부는 매일경제의 원천 뉴스 IP를 기반으로 유통·AI 데이터·저작권·해외 제휴·시상까지 모든 콘텐츠 비즈니스를 총괄하는 핵심 허브입니다.</p>
-          </div>
-          <div class="ipf-hint-pill" aria-hidden="true">
-            <span class="ipf-hint-dot"></span>
-            <span>각 항목에 마우스를 올려 연결 경로를 확인해 보세요</span>
-          </div>
+        <div class="bdx-head ed-float">
+          <h2 class="sec-h2 m-0" id="ipf-sec-title">매경 뉴스 IP 비즈니스 밸류체인</h2>
+          <p class="cnt-faq-lead">매경비즈 콘텐츠 사업부는 매일경제의 원천 뉴스 자산을 바탕으로 유통·AI 데이터·저작권·해외 제휴·시상까지 모든 뉴스 콘텐츠 비즈니스를 하나로 연결합니다.</p>
         </div>
 
-        <div class="ipf-board" id="ipf-board" data-focused="false" onmouseleave="resetIpFlow()">
-          <div class="ipf-col-heads" aria-hidden="true">
-            <div class="ipf-col-tag"><b class="cnt-en">01</b> 원천 뉴스 자산</div>
-            <div class="ipf-col-tag ipf-col-head-mid"><b class="cnt-en">02</b> 콘텐츠 사업부 5대 비즈니스 허브</div>
-            <div class="ipf-col-tag ipf-col-head-right"><b class="cnt-en">03</b> 도입 산업 및 고객 활용 접점</div>
+        <div class="orb-canvas ed-float" onmouseleave="resetOrbitNode()">
+          <div class="orb-stage" id="orb-stage">
+            <svg class="orb-svg" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+              <ellipse class="orb-ring-outer" cx="500" cy="275" rx="330" ry="188" />
+              <ellipse class="orb-ring-inner" cx="500" cy="275" rx="175" ry="108" />
+              ${spokes}
+            </svg>
+
+            <div class="orb-core">
+              <div class="orb-core-kicker">원천 콘텐츠 자산</div>
+              <strong>매경 뉴스</strong>
+              <span>경제 · 금융 · 산업<br>뉴스 데이터 허브</span>
+            </div>
+
+            ${CONTENT_ORBIT_NODES.map((n, i) => `
+              <button type="button" class="orb-sat"
+                style="left:${(n.x / 10).toFixed(1)}%; top:${(n.y / 5).toFixed(1)}%"
+                onmouseenter="focusOrbitNode(${i})"
+                onfocus="focusOrbitNode(${i})"
+                onclick="focusOrbitNode(${i})">
+                <span class="orb-sat-dot">${n.no}</span>
+                <span class="orb-sat-txt">
+                  <strong>${escapeMarkup(n.target)}</strong>
+                  <span>${escapeMarkup(n.role)}</span>
+                </span>
+              </button>`).join("")}
           </div>
 
-          <div class="ipf-diagram">
-            <!-- Stage 01: 원천 뉴스 IP -->
-            <div class="ipf-col-src">
-              <div class="ipf-hub-card">
-                <span class="ipf-hub-eyebrow cnt-en">CORE NEWS IP</span>
-                <h3>매경 원천 뉴스 IP</h3>
-                <p>60년 축적된 대한민국 대표 경제·산업 저널리즘 자산과 실시간 뉴스 데이터</p>
-                <ul class="ipf-hub-specs">
-                  <li>실시간 경제 · 금융 · 증시 속보</li>
-                  <li>심층 산업 · 기업 데이터 아카이브</li>
-                  <li>AI 인용률 1위 검증된 매체 신뢰도</li>
-                </ul>
-                <div class="ipf-hub-role">뉴스 콘텐츠 비즈니스 총괄 허브</div>
-                <span class="ipf-port ipf-port--right" aria-hidden="true"></span>
-              </div>
+          <div class="orb-caption-bar" aria-live="polite">
+            <div class="orb-caption-main">
+              <span class="orb-caption-dot" aria-hidden="true"></span>
+              <strong id="orb-cap-title">전방위 뉴스 비즈니스 허브</strong>
+              <span id="orb-cap-desc">매경 원천 뉴스 콘텐츠를 중심으로 포털·금융·생성형 AI·일반 기업·글로벌 리서치까지 모든 비즈니스 접점을 연결합니다.</span>
             </div>
-
-            <!-- Left SVG Connector -->
-            <div class="ipf-svg-col" aria-hidden="true">
-              <svg viewBox="0 0 64 500" preserveAspectRatio="none">${leftCurves}</svg>
-            </div>
-
-            <!-- Stage 02: 5대 핵심 비즈니스 -->
-            <div class="ipf-col-mid" role="list" aria-label="콘텐츠 사업부 5대 비즈니스 파트">
-              ${CONTENT_IP_FLOW.businesses.map((biz, i) => {
-                const mobLabels = [...biz.primaryTargets, ...biz.secondaryTargets].map(idx => CONTENT_IP_FLOW.targets[idx].title);
-                return `
-                  <div class="ipf-slot" role="listitem">
-                    <button type="button" class="ipf-node" data-ipf-biz="${i}"
-                      onmouseenter="setIpFlow('biz', ${i})"
-                      onfocus="setIpFlow('biz', ${i})"
-                      onclick="setIpFlow('biz', ${i})">
-                      <span class="ipf-port ipf-port--left" aria-hidden="true"></span>
-                      <div class="ipf-node-main">
-                        <div class="ipf-node-top">
-                          <span class="ipf-node-no cnt-en">${biz.no}</span>
-                          <span class="ipf-node-cat">BUSINESS PIPELINE</span>
-                        </div>
-                        <span class="ipf-node-title">${escapeMarkup(biz.title)}</span>
-                        <span class="ipf-node-sub">${escapeMarkup(biz.sub)}</span>
-                        <div class="ipf-mob-targets">
-                          ${mobLabels.map(lbl => `<span class="ipf-mob-chip">→ ${escapeMarkup(lbl)}</span>`).join("")}
-                        </div>
-                      </div>
-                      <span class="ipf-node-badge">${escapeMarkup(biz.badge)}</span>
-                      <span class="ipf-port ipf-port--right" aria-hidden="true"></span>
-                    </button>
-                  </div>`;
-              }).join("")}
-            </div>
-
-            <!-- Right SVG Connector -->
-            <div class="ipf-svg-col" aria-hidden="true">
-              <svg viewBox="0 0 64 500" preserveAspectRatio="none">${rightCurves}</svg>
-            </div>
-
-            <!-- Stage 03: 연결 고객 및 산업 접점 -->
-            <div class="ipf-col-right" role="list" aria-label="연결 고객군 및 활용 접점">
-              ${CONTENT_IP_FLOW.targets.map((tgt, j) => `
-                <div class="ipf-slot" role="listitem">
-                  <button type="button" class="ipf-node" data-ipf-tgt="${j}"
-                    onmouseenter="setIpFlow('target', ${j})"
-                    onfocus="setIpFlow('target', ${j})"
-                    onclick="setIpFlow('target', ${j})">
-                    <span class="ipf-port ipf-port--left" aria-hidden="true"></span>
-                    <div class="ipf-node-main">
-                      <div class="ipf-node-top">
-                        <span class="ipf-node-cat cnt-en">${escapeMarkup(tgt.cat)}</span>
-                      </div>
-                      <span class="ipf-node-title">${escapeMarkup(tgt.title)}</span>
-                      <span class="ipf-node-sub">${escapeMarkup(tgt.sub)}</span>
-                    </div>
-                    <span class="ipf-node-badge">활용 접점</span>
-                  </button>
-                </div>`).join("")}
-            </div>
-          </div>
-
-          <div class="ipf-live-bar" aria-live="polite">
-            <div class="ipf-live-left">
-              <span class="ipf-live-tag" id="ipf-live-tag">전방위 연결 허브</span>
-              <p class="ipf-live-text" id="ipf-live-text">매경 원천 뉴스 IP를 중심으로 5대 비즈니스 파트가 포털·금융·AI·일반기업·글로벌 고객을 하나로 연결합니다.</p>
-            </div>
-            <a class="ipf-live-jump" id="ipf-live-jump" href="#service-detail-title" hidden>해당 서비스 상세 보기 ↑</a>
-          </div>
-        </div>
-
-        <div class="bdx-cta-strip">
-          <div>
-            <strong>검토 중인 뉴스 데이터 활용이나 콘텐츠 제휴 조건이 있으신가요?</strong>
-            <p>희망하시는 활용 범위와 일정을 남겨주시면 ${b.team}에서 확인 후 신속히 안내해 드립니다.</p>
-          </div>
-          <div class="bdx-cta-btns">
-            <button type="button" class="bd-btn" onclick="navigate('contact', 'content')">콘텐츠 사업 문의하기</button>
-            ${appHref ? `<a class="bd-btn ghost" href="${appHref}" target="_blank" rel="noopener noreferrer">콘텐츠 구매 신청서 작성 <span aria-hidden="true">↗</span></a>` : ""}
+            <a class="orb-caption-link" id="orb-cap-link" href="#service-detail-title" hidden>해당 서비스 보기 ↑</a>
           </div>
         </div>
       </div>
@@ -3981,7 +4207,6 @@ function renderContentPointDemo(point) {
   const hasActions = Boolean((point.id && serviceHref(point.id)) || point.phone || point.pdf);
   return `
     <div class="cnt-pt">
-      ${point.step ? `<span class="cnt-step-tag">${escapeMarkup(point.step)}</span>` : ""}
       <h4>${point.title}</h4>
       <p>${point.text}</p>
       ${hasActions ? `<div class="cnt-links">
@@ -4014,7 +4239,6 @@ function renderContentDemoDetailPage(b) {
         </div>
         <div class="bda-grid">
           <div>
-            <span class="bd-eng cnt-en">CONTENT SOLUTION</span>
             <h1 class="bda-h1">콘텐츠</h1>
           </div>
           <div class="bda-txt">
@@ -4041,7 +4265,7 @@ function renderContentDemoDetailPage(b) {
           ${b.services.map((service, i) => {
             const points = service.points || SERVICE_DETAILS[service.key] || [];
             return `
-              <article class="cnt-row" id="service-${service.key}">
+              <article class="cnt-row ed-float" id="service-${service.key}">
                 <div class="cnt-lead">
                   <span class="no cnt-en">${fmt2(i)}</span>
                   <h3>${service.title}</h3>
@@ -4056,6 +4280,8 @@ function renderContentDemoDetailPage(b) {
       </div>
     </section>
 
+    ${renderContentIpFlowSection()}
+
     <section class="cnt-strip" aria-labelledby="partner-strip-title">
       <div class="container-mk cnt-strip-head">
         <h3 id="partner-strip-title">뉴스 데이터 공급</h3>
@@ -4068,8 +4294,6 @@ function renderContentDemoDetailPage(b) {
         </div>
       </div>
     </section>
-
-    ${renderContentIpFlowSection(b, purchaseHref)}
 
     <section class="bdn" aria-label="다른 사업 영역 둘러보기">
       <div class="container-mk">
@@ -4102,334 +4326,77 @@ function renderContentDemoDetailPage(b) {
   `;
 }
 
-
-
-const VALID_PR_MODES = new Set(["pipeline3", "flow5", "steptab"]);
-let currentPrProcessMode = (() => {
-  const q = new URLSearchParams(location.search).get("prlayout");
-  if (VALID_PR_MODES.has(q)) return q;
-  try {
-    const saved = localStorage.getItem("mkbiz.pr.process.mode");
-    if (VALID_PR_MODES.has(saved)) return saved;
-  } catch {}
-  return "pipeline3";
-})();
-let currentPrStepTab = 0;
-
-const PR_STEP_TAB_DATA = [
-  {
-    step: "STEP A · 진단",
-    shortTitle: "브랜드 웹사이트 SEO·GEO 진단",
-    dot: "A",
-    cards: [
-      { tag: "A-1 · SEO 컨설팅", title: "종합 SEO 진단 및 개선 가이드", desc: "기업 웹사이트의 검색 최적화 현황을 정밀 진단하고 항목별 기술·구조 개선 가이드를 제공합니다." },
-      { tag: "A-2 · GEO 질문 설계", title: "고객 여정별 AI 질문 추출", desc: "잠재 고객이 생성형 AI에게 실제로 묻는 탐색·비교 질문을 고객 여정 단계별로 도출합니다." },
-      { tag: "A-3 · AI 점수 측정", title: "AI 모델별 최적화 점수 & FAQ", desc: "주요 AI 모델별 브랜드 가시성 점수를 측정하고 콘텐츠 개선안과 핵심 FAQ를 추출합니다." }
-    ]
-  },
-  {
-    step: "STEP B · 분석",
-    shortTitle: "브랜드 VoC 데이터 분석",
-    dot: "B",
-    cards: [
-      { tag: "B-1 · 멀티채널 수집", title: "12개 세그먼트 VoC 크롤링", desc: "12개 오디언스 세그먼트의 실제 고객 목소리(VoC)를 멀티채널 데이터에서 폭넓게 수집합니다." },
-      { tag: "B-2 · 경쟁 인사이트", title: "USP · 경쟁사 · 정보 경로 분석", desc: "자사 핵심 강점(USP)과 경쟁사 포지셔닝을 비교하고 고객의 정보 획득 경로를 심층 분석합니다." },
-      { tag: "B-3 · 키워드 트렌드", title: "고객 FAQ 자동 생성 · 500+ 키워드", desc: "GEO에 즉시 활용 가능한 고객 FAQ를 자동 생성하고 500개 이상의 핵심 키워드 트렌드를 분석합니다." }
-    ]
-  },
-  {
-    step: "STEP C · 게재 & 성과",
-    shortTitle: "MK Pick 게재 · AI 모니터링",
-    dot: "C",
-    cards: [
-      { tag: "C-1 · 콘텐츠 생성", title: "GEO 최적화 콘텐츠 생성", desc: "MK NewsEditor로 생성형 AI가 신뢰하고 인용하기 좋아하는 구조의 기사형 브랜드 콘텐츠를 제작합니다." },
-      { tag: "C-2 · 브랜드관 구축", title: "MK Pick 게재", desc: "기업 전용 브랜드관을 개설해 콘텐츠를 게재합니다. AI 검색엔진이 신뢰하는 매일경제 도메인에 공식 정보 채널을 구축합니다." },
-      { tag: "C-3 · 성과 추적", title: "AI 인용 노출 모니터링", desc: "ChatGPT·Gemini 기반 AI 답변 인용 빈도를 모니터링하고, AI 노출 성과를 확인할 수 있는 전용 대시보드를 제공합니다." }
-    ]
-  }
-];
-
-function prArrowSvg(size = 14) {
-  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>`;
-}
-
-function renderPrStepTabPanel() {
-  const active = PR_STEP_TAB_DATA[currentPrStepTab] || PR_STEP_TAB_DATA[0];
-  return `
-    <div class="pr-steptab-grid">
-      ${active.cards.map(c => `
-        <article class="pr-steptab-subcard">
-          <span>${escapeMarkup(c.tag)}</span>
-          <h5>${escapeMarkup(c.title)}</h5>
-          <p>${escapeMarkup(c.desc)}</p>
-        </article>`).join("")}
-    </div>`;
-}
-
-function selectPrStepTab(idx) {
-  currentPrStepTab = idx;
-  const panel = document.getElementById("pr-steptab-panel");
-  if (panel) panel.innerHTML = renderPrStepTabPanel();
-  document.querySelectorAll(".pr-steptab-btn").forEach((btn, i) => {
-    btn.setAttribute("aria-selected", String(i === idx));
-  });
-}
-
-function renderPrGeoProcessBody(geoService) {
-  const points = geoService?.points || SERVICE_DETAILS["mk-pick-geo"] || [];
-  if (currentPrProcessMode === "flow5") {
-    return `
-      <div class="pr-flow5-rail" role="list" aria-label="MK Pick GEO 5단계 진행 프로세스">
-        ${points.map((pt, i) => `
-          <article class="pr-flow5-item${i >= 3 ? " is-core" : ""}" role="listitem">
-            <div class="pr-flow5-head">
-              <span class="pr-flow5-num cnt-en">${String(i + 1).padStart(2, "0")}</span>
-              <span class="pr-flow5-step">${escapeMarkup(pt.step || ("STEP " + (i + 1)))}</span>
-            </div>
-            <h4>${pt.title}</h4>
-            <p>${pt.text}</p>
-            ${i < points.length - 1 ? `<span class="pr-flow5-next" aria-hidden="true">${prArrowSvg(12)}</span>` : ""}
-          </article>`).join("")}
-      </div>`;
-  }
-
-  if (currentPrProcessMode === "steptab") {
-    return `
-      <div class="pr-steptab-wrap">
-        <div class="pr-steptab-nav" role="tablist" aria-label="MK Pick GEO 단계별 솔루션">
-          ${PR_STEP_TAB_DATA.map((st, i) => `
-            <button type="button" role="tab" class="pr-steptab-btn" aria-selected="${i === currentPrStepTab}"
-              onmouseenter="selectPrStepTab(${i})"
-              onfocus="selectPrStepTab(${i})"
-              onclick="selectPrStepTab(${i})">
-              <div>
-                <span class="pr-steptab-kicker">${escapeMarkup(st.step)}</span>
-                <span class="pr-steptab-label">${escapeMarkup(st.shortTitle)}</span>
-              </div>
-              <span class="pr-steptab-dot cnt-en">${st.dot}</span>
-            </button>
-            ${i < PR_STEP_TAB_DATA.length - 1 ? `<div class="pr-steptab-arrow" aria-hidden="true">${prArrowSvg(18)}</div>` : ""}`).join("")}
-        </div>
-        <div class="pr-steptab-panel" id="pr-steptab-panel" role="tabpanel">
-          ${renderPrStepTabPanel()}
-        </div>
-      </div>`;
-  }
-
-  // 기본값: pipeline3 (A → B → C 가로 3단 파이프라인)
-  return `
-    <div class="pr-pipe3" role="list" aria-label="MK Pick GEO A·B·C 올인원 파이프라인">
-      <article class="pr-pipe-card" role="listitem">
-        <div class="pr-pipe-top">
-          <span class="pr-step-pill cnt-en">STEP A</span>
-          <span class="pr-step-subtag">진단 · 컨설팅</span>
-        </div>
-        <h4>브랜드 웹사이트 SEO·GEO 진단</h4>
-        <ul class="pr-pipe-list">
-          <li>
-            <strong>종합 SEO 컨설팅</strong>
-            <span>웹사이트 검색 최적화 정밀 진단 및 항목별 개선 가이드 제공</span>
-          </li>
-          <li>
-            <strong>GEO 질문 · 점수 진단</strong>
-            <span>고객 여정별 AI 질문 추출 및 AI 모델별 최적화 점수 측정</span>
-          </li>
-          <li>
-            <strong>콘텐츠 개선 설계</strong>
-            <span>AI 인용 구조를 반영한 콘텐츠 개선안 및 핵심 FAQ 추출</span>
-          </li>
-        </ul>
-      </article>
-
-      <div class="pr-arrow-connector" aria-hidden="true">
-        <span class="pr-arrow-circle">${prArrowSvg(14)}</span>
-      </div>
-
-      <article class="pr-pipe-card" role="listitem">
-        <div class="pr-pipe-top">
-          <span class="pr-step-pill cnt-en">STEP B</span>
-          <span class="pr-step-subtag">고객 데이터 분석</span>
-        </div>
-        <h4>브랜드 VoC 데이터 분석</h4>
-        <ul class="pr-pipe-list">
-          <li>
-            <strong>멀티채널 VoC 크롤링</strong>
-            <span>12개 오디언스 세그먼트를 멀티채널 데이터에서 수집</span>
-          </li>
-          <li>
-            <strong>상세 분석 & 인사이트</strong>
-            <span>USP·경쟁사 비교 및 고객 정보 획득 경로 심층 분석</span>
-          </li>
-          <li>
-            <strong>FAQ · 500+ 키워드 분석</strong>
-            <span>GEO 맞춤 고객 FAQ 자동 생성 및 500+ 키워드 트렌드 분석</span>
-          </li>
-        </ul>
-      </article>
-
-      <div class="pr-arrow-connector" aria-hidden="true">
-        <span class="pr-arrow-circle">${prArrowSvg(14)}</span>
-      </div>
-
-      <article class="pr-pipe-card is-step-c" role="listitem">
-        <div class="pr-pipe-top">
-          <span class="pr-step-pill cnt-en">STEP C</span>
-          <span class="pr-step-subtag">게재 · 성과 모니터링</span>
-        </div>
-        <h4>MK Pick 브랜드관 게재 & AI 모니터링</h4>
-        <ul class="pr-pipe-list">
-          <li>
-            <strong>GEO 최적화 콘텐츠 생성</strong>
-            <span>MK NewsEditor로 AI가 인용하기 좋아하는 구조의 브랜드 콘텐츠 제작</span>
-          </li>
-          <li>
-            <strong>MK Pick 게재</strong>
-            <span>기업 전용 브랜드관을 개설해 콘텐츠를 게재합니다. (매경 도메인 공식 정보 채널 구축)</span>
-          </li>
-          <li>
-            <strong>AI 인용 노출 모니터링</strong>
-            <span>ChatGPT·Gemini 기반 AI 답변 인용 빈도 모니터링 및 전용 대시보드 제공</span>
-          </li>
-        </ul>
-      </article>
-    </div>`;
-}
-
-function switchPrProcessMode(mode) {
-  if (!VALID_PR_MODES.has(mode)) return;
-  currentPrProcessMode = mode;
-  try { localStorage.setItem("mkbiz.pr.process.mode", mode); } catch {}
-  const b = BUSINESS_DATA.find(item => item.key === "pr");
-  const geoService = b?.services?.find(s => s.key === "mk-pick-geo");
-  const bodyEl = document.getElementById("pr-geo-process-body");
-  if (bodyEl) bodyEl.innerHTML = renderPrGeoProcessBody(geoService);
-  document.querySelectorAll(".pr-mode-btn").forEach(btn => {
-    btn.setAttribute("aria-pressed", String(btn.dataset.prmode === mode));
-  });
+function prArrowSvg(size = 12) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>`;
 }
 
 function renderPrWhyGeoSection(b, pickHref) {
   return `
-    <section class="cnt-faq-sec geo-why-sec" id="bdx-why-geo" tabindex="-1" aria-labelledby="geo-why-title">
+    <section class="pr-why-sec" id="bdx-why-geo" tabindex="-1" aria-labelledby="geo-why-title">
       <div class="container-mk">
-        <div class="bdx-head">
-          <span class="bd-eng cnt-en">WHY MAEIL BUSINESS GEO</span>
-          <h2 class="sec-h2 m-0" id="geo-why-title">매일경제 GEO를 선택해야 하는 이유</h2>
-          <p class="cnt-faq-lead">생성형 AI는 검증된 저널리즘 도메인을 신뢰 근거로 삼으며, 매일경제는 국내 언론사 중 AI 검색 인용률 1위를 기록하고 있습니다.</p>
+        <div class="bdx-head ed-float">
+          <h2 class="sec-h2 m-0" id="geo-why-title">매일경제 매체를 선택하는 이유</h2>
         </div>
 
-        <div class="geo-why-board">
-          <!-- Part 1: 1번 이미지 (AI 검색 등장 언론사 1위 & 한국언론진흥재단 실험 결과) -->
-          <div class="geo-why-block">
-            <div class="geo-why-split">
-              <div class="geo-why-copy">
-                <span class="geo-why-eyebrow cnt-en">01 · AI SEARCH CITATION NO.1</span>
-                <h3>‘매일경제’는 <em>AI 검색에서 가장 많이 등장한 언론사 1위</em>로, AI 인용률 최상위 경제지입니다.</h3>
-                <p>한국언론진흥재단에서 국내 언론사 뉴스의 AI 답변 출처 인용률을 조사한 실험 결과, 매일경제는 기성 언론사 중 1위를 기록했습니다. AI 인용률이 높은 경제지 중에서도 ‘매일경제’는 가장 높은 인용률을 자랑합니다.</p>
-              </div>
+        <!-- 2번 이미지 내용만 심플하게 배치 (공신력 · 신뢰성 · 전문성) -->
+        <div class="pr-reasons-grid">
+          <article class="pr-reason-col ed-float" data-stagger="0">
+            <span class="pr-reason-num">01</span>
+            <h3>공신력</h3>
+            <p>매일경제는 국내 대표 경제지로 <strong>AI 인용률 1위 언론사</strong>입니다.</p>
+          </article>
+          <article class="pr-reason-col ed-float" data-stagger="1">
+            <span class="pr-reason-num">02</span>
+            <h3>신뢰성</h3>
+            <p>AI는 정보의 진위여부 판단 시 <strong>도메인의 ‘신뢰도’</strong>를 최우선으로 봅니다.</p>
+          </article>
+          <article class="pr-reason-col ed-float" data-stagger="2">
+            <span class="pr-reason-num">03</span>
+            <h3>전문성</h3>
+            <p>AI는 <strong>‘전문 매체’</strong>를 더 신뢰할 만한 정보원으로 인식하고 우선 인용합니다.</p>
+          </article>
+        </div>
 
-              <div class="geo-chart-card" role="region" aria-label="한국언론진흥재단 AI 가시성 측정 실험 결과">
-                <div class="geo-chart-head">
-                  <strong class="geo-chart-title"><span>[한국언론진흥재단]</span> AI 가시성 측정 실험</strong>
-                  <span class="geo-chart-badge">기성 언론사 1위</span>
-                </div>
-                <div class="geo-bars">
-                  <div class="geo-bar-row is-mk">
-                    <span class="geo-bar-label">매일경제</span>
-                    <div class="geo-bar-track" aria-hidden="true">
-                      <div class="geo-bar-fill" style="width: 100%">
-                        <span class="geo-rank-chip cnt-en">NO.1</span>
-                      </div>
-                    </div>
-                    <span class="geo-bar-val">9.49%</span>
-                  </div>
-                  <div class="geo-bar-row">
-                    <span class="geo-bar-label">B 언론사</span>
-                    <div class="geo-bar-track" aria-hidden="true">
-                      <div class="geo-bar-fill" style="width: 76.4%"></div>
-                    </div>
-                    <span class="geo-bar-val">7.25%</span>
-                  </div>
-                  <div class="geo-bar-row">
-                    <span class="geo-bar-label">A 언론사</span>
-                    <div class="geo-bar-track" aria-hidden="true">
-                      <div class="geo-bar-fill" style="width: 73.5%"></div>
-                    </div>
-                    <span class="geo-bar-val">6.98%</span>
-                  </div>
-                </div>
-                <p class="geo-chart-source">출처: ChatGPT, 정치성향·연령·직업 등을 조합해(n=987) 무작위 질문 생성, 인용링크·더보기링크 출처 분석, 한국언론진흥재단 〈신문과방송〉 11월호(2025)</p>
-              </div>
-            </div>
+        <!-- 3번 이미지 내용 + 모션 바 차트 (심플 화이트 에디토리얼) -->
+        <div class="pr-citation-row ed-float">
+          <div class="pr-citation-copy">
+            <h3>‘매일경제’는 <em>AI 검색에서 가장 많이 등장한 언론사 1위</em>로, AI 인용률 최상위 경제지입니다.</h3>
+            <p>한국언론진흥재단에서 국내 언론사 뉴스의 AI 답변 출처 인용률을 조사한 실험 결과, 매일경제는 기성 언론사 중 1위를 기록했습니다. AI 인용률이 높은 경제지 중에서도 ‘매일경제’는 가장 높은 인용률을 자랑합니다.</p>
           </div>
 
-          <!-- Part 2: 2번 이미지 (Why 매일경제? 저널리즘 콘텐츠 신뢰도 & 3대 핵심 강점) -->
-          <div class="geo-why-block">
-            <div class="geo-why-split">
-              <div class="geo-why-copy">
-                <span class="geo-why-eyebrow cnt-en">02 · WHY JOURNALISM CONTENT</span>
-                <h3>생성형 AI는 <em>정보의 출처를 판단 근거</em>로 삼습니다. AI가 <em>저널리즘 콘텐츠</em>를 가장 먼저 신뢰하고 인용하는 이유입니다.</h3>
-                <p>AI는 종합적인 정보보다 ‘전문성’과 ‘신뢰할 수 있는 기관’의 데이터를 선호합니다. 또한 저널리즘 콘텐츠 인용 비율은 전체의 27% 가량이며, 최신 정보 요구 시 49%까지 상승합니다.</p>
+          <div class="pr-chart-minimal" data-geo-bars>
+            <div class="pr-chart-head">
+              <strong>한국언론진흥재단 AI 가시성 측정 실험</strong>
+              <span>AI 답변 출처 인용률</span>
+            </div>
+            <div class="pr-chart-rows">
+              <div class="pr-chart-item is-mk">
+                <span class="pr-chart-name">매일경제</span>
+                <div class="pr-chart-track" aria-hidden="true">
+                  <div class="pr-chart-fill" style="--bar-w:100%; --bar-delay:0ms"></div>
+                </div>
+                <span class="pr-chart-num" data-count-to="9.49">9.49%</span>
               </div>
-
-              <div class="geo-stat-cards" aria-label="생성형 AI 저널리즘 콘텐츠 인용 비중">
-                <div class="geo-stat-box">
-                  <span class="geo-stat-kicker">전체 AI 답변 평균</span>
-                  <div class="geo-stat-num">27%</div>
-                  <p class="geo-stat-desc">생성형 AI 답변 출처 중 저널리즘 콘텐츠 기본 인용 비율</p>
+              <div class="pr-chart-item">
+                <span class="pr-chart-name">B 언론사</span>
+                <div class="pr-chart-track" aria-hidden="true">
+                  <div class="pr-chart-fill" style="--bar-w:76.4%; --bar-delay:140ms"></div>
                 </div>
-                <div class="geo-stat-box is-highlight">
-                  <span class="geo-stat-kicker">최신 정보 요구 질문 시</span>
-                  <div class="geo-stat-num">49% <span class="geo-stat-delta">+22%p</span></div>
-                  <p class="geo-stat-desc">최신 기업·산업 이슈 탐색 시 저널리즘 출처 의존도 대폭 상승</p>
+                <span class="pr-chart-num" data-count-to="7.25">7.25%</span>
+              </div>
+              <div class="pr-chart-item">
+                <span class="pr-chart-name">A 언론사</span>
+                <div class="pr-chart-track" aria-hidden="true">
+                  <div class="pr-chart-fill" style="--bar-w:73.5%; --bar-delay:280ms"></div>
                 </div>
+                <span class="pr-chart-num" data-count-to="6.98">6.98%</span>
               </div>
             </div>
-
-            <div class="geo-pillars-table" role="list" aria-label="매일경제 GEO 3대 핵심 경쟁력">
-              <div class="geo-pillar-cell" role="listitem">
-                <div class="geo-pillar-head">
-                  <span class="geo-pillar-title">
-                    <span class="geo-pillar-icon" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-                    </span>
-                    공신력
-                  </span>
-                  <span class="geo-pillar-en cnt-en">AUTHORITY</span>
-                </div>
-                <p class="geo-pillar-desc">매일경제는 국내 대표 경제지로 <strong>AI 인용률 1위 언론사</strong>입니다.</p>
-              </div>
-
-              <div class="geo-pillar-cell" role="listitem">
-                <div class="geo-pillar-head">
-                  <span class="geo-pillar-title">
-                    <span class="geo-pillar-icon" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                    </span>
-                    신뢰성
-                  </span>
-                  <span class="geo-pillar-en cnt-en">DOMAIN TRUST</span>
-                </div>
-                <p class="geo-pillar-desc">AI는 정보의 진위여부 판단 시 <strong>도메인의 ‘신뢰도’</strong>를 최우선으로 봅니다.</p>
-              </div>
-
-              <div class="geo-pillar-cell" role="listitem">
-                <div class="geo-pillar-head">
-                  <span class="geo-pillar-title">
-                    <span class="geo-pillar-icon" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>
-                    </span>
-                    전문성
-                  </span>
-                  <span class="geo-pillar-en cnt-en">EXPERTISE</span>
-                </div>
-                <p class="geo-pillar-desc">AI는 <strong>‘전문 매체’</strong>를 더 신뢰할 만한 정보원으로 인식하고 우선 인용합니다.</p>
-              </div>
-            </div>
+            <p class="pr-chart-foot">출처: ChatGPT, 정치성향·연령·직업 등을 조합해(n=987) 무작위 질문 생성, 인용링크·더보기링크 출처 분석, 한국언론진흥재단 〈신문과방송〉 11월호(2025)</p>
           </div>
         </div>
 
-        <div class="bdx-cta-strip">
+        <div class="pr-white-cta ed-float">
           <div>
             <strong>검토 중인 GEO 진단이나 브랜드 홍보 방향이 있으신가요?</strong>
             <p>희망하시는 활용 범위와 일정을 남겨주시면 ${b.team || "PR 사업팀"}에서 확인 후 신속히 안내해 드립니다.</p>
@@ -4452,125 +4419,123 @@ function renderPrDemoDetailPage(b) {
   const nextBiz = BUSINESS_DATA[nextIdx];
   const fmt2 = n => String(n + 1).padStart(2, "0");
   const pickHref = serviceHref("mk-pick-geo");
+  const geoService = b.services.find(s => s.key === "mk-pick-geo") || b.services[0];
+  const geoPoints = geoService?.points || SERVICE_DETAILS["mk-pick-geo"] || [];
+  const mediaService = b.services.find(s => s.key === "media-pr") || b.services[1];
+  const mediaPt = (mediaService?.points || SERVICE_DETAILS["media-pr"] || [])[0];
 
   return `
-    <section class="bda-hero">
-      <div class="container-mk">
-        <div class="bda-meta">
-          <button type="button" class="bd-crumb" onclick="navigate('business')">← 사업 영역</button>
-          <span class="bda-meta-idx cnt-en"><b>${fmt2(idx)}</b> / ${fmt2(total - 1)}</span>
-        </div>
-        <div class="bda-grid">
-          <div>
-            <span class="bd-eng cnt-en">PR · BRAND MARKETING</span>
-            <h1 class="bda-h1">홍보·마케팅</h1>
+    <div class="pr-white-page">
+      <section class="bda-hero">
+        <div class="container-mk">
+          <div class="bda-meta">
+            <button type="button" class="bd-crumb" onclick="navigate('business')">← 사업 영역</button>
+            <span class="bda-meta-idx cnt-en"><b>${fmt2(idx)}</b> / ${fmt2(total - 1)}</span>
           </div>
-          <div class="bda-txt">
-            <p class="bda-slogan">${b.slogan}</p>
-            <p class="bda-sum">${b.summary}</p>
-            <div class="bd-chips">
-              ${b.services.map(s => `<span>${s.title}</span>`).join("")}
-            </div>
-            ${pickHref ? `<div class="bdx-actions">
-              <a class="bd-btn" href="${pickHref}" target="_blank" rel="noopener noreferrer">MK Pick 사이트 바로가기 <span aria-hidden="true">↗</span></a>
-            </div>` : ""}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cnt-sec" aria-labelledby="service-detail-title">
-      <div class="container-mk">
-        <div class="bdx-head bdx-head-row">
-          <h2 class="sec-h2 m-0" id="service-detail-title">${b.serviceHeading || "홍보·마케팅 사업 주요 서비스"}</h2>
-          <div class="pr-head-controls">
-            <div class="pr-mode-seg" role="group" aria-label="MK Pick GEO 프로세스 레이아웃 비교">
-              <button type="button" class="pr-mode-btn" data-prmode="pipeline3" aria-pressed="${currentPrProcessMode === "pipeline3"}" onclick="switchPrProcessMode('pipeline3')">3단계 파이프라인</button>
-              <button type="button" class="pr-mode-btn" data-prmode="flow5" aria-pressed="${currentPrProcessMode === "flow5"}" onclick="switchPrProcessMode('flow5')">5단계 연속 플로우</button>
-              <button type="button" class="pr-mode-btn" data-prmode="steptab" aria-pressed="${currentPrProcessMode === "steptab"}" onclick="switchPrProcessMode('steptab')">컴팩트 스텝 탭</button>
-            </div>
-            <a class="bdx-jump" href="#bdx-why-geo" onclick="scrollToService(event, 'bdx-why-geo')">매일경제 GEO를 선택해야 하는 이유 <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-
-        <div class="pr-proc-wrap">
-          ${(() => {
-            const geoService = b.services.find(s => s.key === "mk-pick-geo") || b.services[0];
-            const mediaService = b.services.find(s => s.key === "media-pr") || b.services[1];
-            const mediaPt = (mediaService?.points || SERVICE_DETAILS["media-pr"] || [])[0];
-            return `
-              <article class="pr-geo-stage" id="service-mk-pick-geo">
-                <div class="pr-geo-header">
-                  <div class="pr-geo-title-box">
-                    <span class="no cnt-en">01 · ALL-IN-ONE GEO SOLUTION</span>
-                    <h3>${geoService.title}</h3>
-                    <p>${geoService.desc}</p>
-                  </div>
-                  <div class="cnt-links">
-                    ${pickHref ? `<a class="cnt-link primary" href="${pickHref}" target="_blank" rel="noopener noreferrer">${geoService.linkLabel || "MK Pick 사이트 바로가기"} <span aria-hidden="true">↗</span></a>` : ""}
-                    <a class="cnt-link" data-pdf="pick" download="MK_Pick_상품소개서.pdf">MK Pick 상품소개서 다운로드 (PDF) <span aria-hidden="true">↓</span></a>
-                  </div>
-                </div>
-                <div id="pr-geo-process-body">
-                  ${renderPrGeoProcessBody(geoService)}
-                </div>
-              </article>
-
-              ${mediaService ? `
-              <article class="pr-media-band" id="service-${mediaService.key}">
-                <div class="pr-media-lead">
-                  <span class="no cnt-en">02 · INTEGRATED MEDIA PR</span>
-                  <h3>${mediaService.title}</h3>
-                  <p>${mediaService.desc}</p>
-                </div>
-                <div class="pr-media-card">
-                  <h4>${mediaPt ? mediaPt.title : "메시지와 채널 설계"}</h4>
-                  <p>${mediaPt ? mediaPt.text : "기업 소식과 주요 성과를 정리하고, 대상과 메시지에 맞는 신문·방송·디지털 접점을 구성합니다."}</p>
-                  <div class="pr-media-chips">
-                    <span>매일경제 신문 지면</span>
-                    <span>방송 미디어 연계</span>
-                    <span>디지털 타깃 확산</span>
-                  </div>
-                </div>
-              </article>` : ""}`;
-          })()}
-        </div>
-      </div>
-    </section>
-
-    ${renderPrWhyGeoSection(b, pickHref)}
-
-    <section class="bdn" aria-label="다른 사업 영역 둘러보기">
-      <div class="container-mk">
-        <div class="bdn-head">
-          <h3>다른 사업 영역 둘러보기</h3>
-          <button type="button" class="bd-crumb" onclick="navigate('business')">사업 영역 전체 보기</button>
-        </div>
-        <div class="bdn-grid">
-          <button type="button" class="bdn-card prev" onclick="navigate('business-detail', '${prevBiz.key}')">
-            <div class="bdn-ph" data-area="${prevBiz.key}" aria-hidden="true"></div>
+          <div class="bda-grid">
             <div>
-              <span class="bdn-dir">← 이전 사업</span>
-              <span class="bdn-title"><span class="cnt-en">${fmt2(prevIdx)}</span>${prevBiz.name.replace(/\s*사업$/, "")}</span>
-              <span class="bdn-sub">${prevBiz.slogan}</span>
+              <h1 class="bda-h1">홍보·마케팅</h1>
             </div>
-          </button>
-          <button type="button" class="bdn-card next" onclick="navigate('business-detail', '${nextBiz.key}')">
-            <div class="bdn-ph" data-area="${nextBiz.key}" aria-hidden="true"></div>
-            <div>
-              <span class="bdn-dir">다음 사업 →</span>
-              <span class="bdn-title"><span class="cnt-en">${fmt2(nextIdx)}</span>${nextBiz.name.replace(/\s*사업$/, "")}</span>
-              <span class="bdn-sub">${nextBiz.slogan}</span>
+            <div class="bda-txt">
+              <p class="bda-slogan">${b.slogan}</p>
+              <p class="bda-sum">${b.summary}</p>
+              <div class="bd-chips">
+                ${b.services.map(s => `<span>${s.title}</span>`).join("")}
+              </div>
+              ${pickHref ? `<div class="bdx-actions">
+                <a class="bd-btn" href="${pickHref}" target="_blank" rel="noopener noreferrer">MK Pick 사이트 바로가기 <span aria-hidden="true">↗</span></a>
+              </div>` : ""}
             </div>
-          </button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    ${renderDarkCta("pr", "홍보·마케팅 사업에 대해 궁금한 점이 있으신가요?")}
+      <section class="cnt-sec" aria-labelledby="service-detail-title">
+        <div class="container-mk">
+          <div class="bdx-head bdx-head-row ed-float">
+            <h2 class="sec-h2 m-0" id="service-detail-title">${b.serviceHeading || "홍보·마케팅 사업 주요 서비스"}</h2>
+            <a class="bdx-jump" href="#bdx-why-geo" onclick="scrollToService(event, 'bdx-why-geo')">매일경제 매체를 선택하는 이유 <span aria-hidden="true">↓</span></a>
+          </div>
+
+          <div class="pr-proc-wrap">
+            <article class="pr-geo-stage" id="service-mk-pick-geo">
+              <div class="pr-geo-header ed-float">
+                <div class="pr-geo-title-box">
+                  <span class="no cnt-en">01</span>
+                  <h3>${geoService.title}</h3>
+                  <p>${geoService.desc}</p>
+                </div>
+                <div class="cnt-links">
+                  ${pickHref ? `<a class="cnt-link primary" href="${pickHref}" target="_blank" rel="noopener noreferrer">${geoService.linkLabel || "MK Pick 사이트 바로가기"} <span aria-hidden="true">↗</span></a>` : ""}
+                  <a class="cnt-link" data-pdf="pick" download="MK_Pick_상품소개서.pdf">MK Pick 상품소개서 다운로드 (PDF) <span aria-hidden="true">↓</span></a>
+                </div>
+              </div>
+
+              <div class="pr5-rail" role="list" aria-label="MK Pick GEO 5단계 진행 프로세스">
+                ${geoPoints.map((pt, i) => `
+                  <article class="pr5-card ed-float" data-stagger="${i}" role="listitem">
+                    <span class="pr5-num">${String(i + 1).padStart(2, "0")}</span>
+                    <h4>${pt.title}</h4>
+                    <p>${pt.text}</p>
+                    ${i < geoPoints.length - 1 ? `<span class="pr5-arrow" aria-hidden="true">${prArrowSvg(12)}</span>` : ""}
+                  </article>`).join("")}
+              </div>
+            </article>
+
+            ${mediaService ? `
+            <article class="pr-media-clean ed-float" id="service-${mediaService.key}">
+              <div class="pr-media-lead">
+                <span class="no cnt-en">02</span>
+                <h3>${mediaService.title}</h3>
+                <p>${mediaService.desc}</p>
+              </div>
+              <div class="pr-media-clean-right">
+                <h4>${mediaPt ? mediaPt.title : "메시지와 채널 설계"}</h4>
+                <p>${mediaPt ? mediaPt.text : "기업 소식과 주요 성과를 정리하고, 대상과 메시지에 맞는 신문·방송·디지털 접점을 구성합니다."}</p>
+                <div class="pr-media-clean-tags">
+                  <span>매일경제 신문 지면</span>
+                  <span>방송 미디어 연계</span>
+                  <span>디지털 타깃 확산</span>
+                </div>
+              </div>
+            </article>` : ""}
+          </div>
+        </div>
+      </section>
+
+      ${renderPrWhyGeoSection(b, pickHref)}
+
+      <section class="bdn" aria-label="다른 사업 영역 둘러보기">
+        <div class="container-mk">
+          <div class="bdn-head">
+            <h3>다른 사업 영역 둘러보기</h3>
+            <button type="button" class="bd-crumb" onclick="navigate('business')">사업 영역 전체 보기</button>
+          </div>
+          <div class="bdn-grid">
+            <button type="button" class="bdn-card prev" onclick="navigate('business-detail', '${prevBiz.key}')">
+              <div class="bdn-ph" data-area="${prevBiz.key}" aria-hidden="true"></div>
+              <div>
+                <span class="bdn-dir">← 이전 사업</span>
+                <span class="bdn-title"><span class="cnt-en">${fmt2(prevIdx)}</span>${prevBiz.name.replace(/\s*사업$/, "")}</span>
+                <span class="bdn-sub">${prevBiz.slogan}</span>
+              </div>
+            </button>
+            <button type="button" class="bdn-card next" onclick="navigate('business-detail', '${nextBiz.key}')">
+              <div class="bdn-ph" data-area="${nextBiz.key}" aria-hidden="true"></div>
+              <div>
+                <span class="bdn-dir">다음 사업 →</span>
+                <span class="bdn-title"><span class="cnt-en">${fmt2(nextIdx)}</span>${nextBiz.name.replace(/\s*사업$/, "")}</span>
+                <span class="bdn-sub">${nextBiz.slogan}</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      ${renderDarkCta("pr", "홍보·마케팅 사업에 대해 궁금한 점이 있으신가요?")}
+    </div>
   `;
 }
-
 function renderBusinessDetailPage() {
   const b = BUSINESS_DATA.find(business => business.key === currentBizKey) || BUSINESS_DATA[0];
   if (b.key === "content") return renderContentDemoDetailPage(b);
@@ -4885,22 +4850,77 @@ function render404Page() {
 }
 
 let sectionObserver;
+let barChartObserver;
+function animateGeoBars(chartEl) {
+  if (!chartEl || chartEl.dataset.animated === "true") return;
+  chartEl.dataset.animated = "true";
+  chartEl.classList.add("is-inview");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const nums = chartEl.querySelectorAll("[data-count-to]");
+  nums.forEach((el, idx) => {
+    const target = parseFloat(el.dataset.countTo || "0");
+    if (reduced || !target) {
+      el.textContent = target.toFixed(2) + "%";
+      return;
+    }
+    const dur = 950;
+    const delay = idx * 120;
+    const startAt = performance.now() + delay;
+    el.textContent = "0.00%";
+    function tick(now) {
+      if (now < startAt) {
+        requestAnimationFrame(tick);
+        return;
+      }
+      const p = Math.min(1, (now - startAt) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(2) + "%";
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
 function revealOnScroll(root) {
   sectionObserver?.disconnect();
-  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  barChartObserver?.disconnect();
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const charts = [...root.querySelectorAll("[data-geo-bars]")];
+  if (reduced || !("IntersectionObserver" in window)) {
+    charts.forEach(c => animateGeoBars(c));
+    return;
+  }
+
+  barChartObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      animateGeoBars(entry.target);
+      barChartObserver.unobserve(entry.target);
+    }
+  }, { threshold: 0.22, rootMargin: "0px 0px -6% 0px" });
+  charts.forEach(c => barChartObserver.observe(c));
+
   sectionObserver = new IntersectionObserver(entries => {
     let order = 0;
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      entry.target.style.setProperty("--reveal-delay", Math.min(order++, 3) * 55 + "ms");
+      const customIdx = entry.target.dataset.stagger ? Number(entry.target.dataset.stagger) : Math.min(order++, 4);
+      entry.target.style.setProperty("--reveal-delay", (customIdx * 70) + "ms");
       entry.target.classList.add("scroll-arrive");
       sectionObserver.unobserve(entry.target);
     }
-  }, { threshold:0, rootMargin:"0px 0px -3% 0px" });
+  }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+
+  const floatBlocks = [...root.querySelectorAll(".ed-float")];
+  for (const el of floatBlocks) {
+    el.classList.add("reveal-pending");
+    sectionObserver.observe(el);
+  }
+
   const selector = "h1,h2,h3,h4,p,dt,dd,label,form fieldset,form > div,.model-map,.directory-services li,.directory-name,.directory-summary,.business-case,.business-lead,.service-points li,.profile-links,.brand-strip-header,.service-actions,.case-jump";
   const candidates = [...root.querySelectorAll(selector)];
   for (const block of candidates) {
-    if (block.closest(".cf-card,.brand-track,.cnt-track,details,.ipf-board,.pr-proc-wrap,.model-map > *") || block.parentElement.closest(selector)) continue;
+    if (block.closest(".cf-card,.brand-track,.cnt-track,details,.ed-float,.orb-stage,.model-map > *") || block.parentElement.closest(selector)) continue;
     block.classList.add("reveal-pending");
     sectionObserver.observe(block);
   }
