@@ -869,6 +869,322 @@
       .svc-photo-media img { transition: none; }
     }
 
+    /* ===== 콘텐츠 사업 상세 페이지 (데모 사이트 레이아웃 + 콘텐츠 사용료 토글 표) ===== */
+    .cnt-en { font-family: "Montserrat", var(--guide-font, "Pretendard"), sans-serif; font-variant-numeric: tabular-nums; }
+    .bda-hero { padding: 56px 0 88px; border-bottom: 1px solid var(--line); background: var(--bg); }
+    .bda-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 20px; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+      margin-bottom: 56px;
+    }
+    .bd-crumb {
+      appearance: none; border: 0; background: none; padding: 0; cursor: pointer;
+      font: inherit; font-size: 13px; font-weight: 700; color: var(--muted); text-decoration: none;
+      transition: color .18s ease;
+    }
+    .bd-crumb:hover { color: var(--accent); }
+    .bda-meta-idx { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .bda-meta-idx b { color: var(--accent); font-weight: 700; }
+    .bda-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end;
+    }
+    .bd-eng {
+      display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+      color: var(--accent); margin-bottom: 14px;
+    }
+    .bda-h1 {
+      margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.24;
+      font-weight: 800; letter-spacing: -0.032em; color: var(--text);
+    }
+    .bda-slogan {
+      font-size: 20px; font-weight: 700; line-height: 1.5; letter-spacing: -0.03em;
+      color: var(--text); margin: 0 0 12px;
+    }
+    .bda-sum {
+      font-size: 15px; line-height: 1.75; color: var(--muted); margin: 0 0 20px;
+    }
+    .bd-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .bd-chips > span {
+      font-size: 12px; font-weight: 600; color: var(--text);
+      background: var(--bg-sub); border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .bdx-actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .bd-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border-radius: 999px; padding: 13px 22px; border: 0; cursor: pointer;
+      font: inherit; font-size: 14px; font-weight: 700; line-height: 1.2; text-decoration: none;
+      color: #fff; background: linear-gradient(90deg, #FF7A00 0%, #E55204 100%);
+      transition: transform .15s ease, filter .18s ease;
+    }
+    .bd-btn:hover { filter: brightness(1.05); }
+    .bd-btn:active { transform: translateY(1px); }
+    .bd-btn.ghost {
+      background: var(--guide-card, var(--bg)); color: var(--text);
+      border: 1px solid var(--line);
+    }
+    .bd-btn.ghost:hover { border-color: var(--accent); color: var(--accent); filter: none; }
+
+    /* Section 1: 콘텐츠 사업 영역 (2단 에디토리얼 매거진 리스트) */
+    .cnt-sec { padding: 88px 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+    .bdx-head { margin-bottom: 32px; }
+    .bdx-head-row {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .bdx-jump {
+      font-size: 14px; font-weight: 700; color: var(--text); text-decoration: none; padding-bottom: 4px;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .bdx-jump span { color: var(--accent); }
+    .bdx-jump:hover { color: var(--accent); }
+    .cnt-mag { border-top: 2px solid var(--text); }
+    .cnt-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 56px; padding: 36px 0; border-bottom: 1px solid var(--line);
+      scroll-margin-top: 100px;
+    }
+    .cnt-row:last-child { border-bottom: 1px solid var(--line); }
+    .cnt-lead .no {
+      display: block; font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 10px;
+    }
+    .cnt-lead h3 {
+      margin: 0 0 12px; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; color: var(--text);
+    }
+    .cnt-lead p {
+      margin: 0; font-size: 15px; line-height: 1.7; color: var(--muted); max-width: 36ch;
+    }
+    .cnt-list {
+      display: flex; flex-direction: column; gap: 22px; padding-top: 4px;
+    }
+    .cnt-pt {
+      padding-left: 20px; border-left: 2px solid var(--line); transition: border-color .2s ease;
+    }
+    .cnt-row:hover .cnt-pt, .cnt-pt:hover { border-left-color: var(--accent); }
+    .cnt-pt h4 {
+      margin: 0 0 6px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text);
+    }
+    .cnt-pt > p {
+      margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted);
+    }
+    .cnt-links {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px;
+    }
+    .cnt-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 9px 15px; border-radius: 999px; font-size: 13px; font-weight: 700; line-height: 1.2;
+      text-decoration: none; border: 1px solid var(--line);
+      background: var(--guide-card, var(--bg)); color: var(--text); cursor: pointer;
+      transition: border-color .18s ease, color .18s ease, background .18s ease, filter .18s ease;
+    }
+    .cnt-link:hover { border-color: var(--accent); color: var(--accent); }
+    .cnt-link.primary {
+      background: linear-gradient(90deg, #FF7A00 0%, #E55204 100%);
+      border-color: transparent; color: #fff;
+    }
+    .cnt-link.primary:hover { color: #fff; filter: brightness(1.05); }
+    .cnt-phone {
+      font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; margin-right: 6px;
+    }
+    .cnt-phone b { color: var(--text); font-weight: 800; margin-left: 4px; }
+    .cnt-phone:hover b { text-decoration: underline; }
+
+    /* [기사 단건 판매] 하단 콘텐츠 사용료 토글 & 표 */
+    .cnt-fee-details {
+      margin-top: 14px; border: 1px solid var(--line); border-radius: 14px;
+      background: var(--bg-sub); overflow: hidden;
+    }
+    .cnt-fee-details[open] {
+      background: var(--guide-card, var(--bg));
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    }
+    .cnt-fee-summary {
+      list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; cursor: pointer; user-select: none;
+      font-size: 13.5px; font-weight: 700; color: var(--text);
+    }
+    .cnt-fee-summary::-webkit-details-marker { display: none; }
+    .cnt-fee-summary-left { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cnt-fee-dot {
+      width: 7px; height: 7px; border-radius: 999px;
+      background: linear-gradient(90deg, #FF7A00 0%, #E55204 100%); flex: none;
+    }
+    .cnt-fee-sub { font-size: 12px; font-weight: 500; color: var(--muted); }
+    .cnt-fee-chevron {
+      position: relative; width: 26px; height: 26px; border-radius: 999px; flex: none;
+      border: 1px solid var(--line); background: var(--guide-card, var(--bg));
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .cnt-fee-chevron::before, .cnt-fee-chevron::after {
+      content: ""; position: absolute; left: 7px; top: 11.5px; width: 10px; height: 1.8px;
+      background: var(--text); transition: transform .22s ease, background .2s ease;
+    }
+    .cnt-fee-chevron::after { transform: rotate(90deg); }
+    .cnt-fee-details[open] .cnt-fee-chevron {
+      background: linear-gradient(90deg, #FF7A00 0%, #E55204 100%); border-color: transparent;
+    }
+    .cnt-fee-details[open] .cnt-fee-chevron::before,
+    .cnt-fee-details[open] .cnt-fee-chevron::after { background: #fff; }
+    .cnt-fee-details[open] .cnt-fee-chevron::after { transform: rotate(0deg); }
+
+    .cnt-fee-body {
+      padding: 4px 16px 16px; border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+    }
+    .cnt-fee-guide {
+      margin: 12px 0 10px; font-size: 13px; color: var(--muted); line-height: 1.55;
+    }
+    .cnt-fee-caption {
+      display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+      margin: 0 0 8px; font-size: 13.5px; font-weight: 800; color: var(--text);
+    }
+    .cnt-fee-caption span { font-size: 12px; font-weight: 500; color: var(--muted); }
+    .cnt-fee-table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--line); }
+    .cnt-fee-table {
+      width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.45;
+      background: var(--guide-card, var(--bg)); color: var(--text);
+    }
+    .cnt-fee-table thead th {
+      background: #F48A00; color: #fff; font-weight: 700; text-align: center;
+      padding: 9px 10px; border-right: 1px solid rgba(255,255,255,0.28);
+      border-bottom: 1px solid var(--line); white-space: nowrap;
+    }
+    .cnt-fee-table thead th:last-child { border-right: 0; }
+    .cnt-fee-table tbody td {
+      padding: 8px 12px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line);
+      text-align: center; vertical-align: middle;
+    }
+    .cnt-fee-table tbody tr td:last-child {
+      border-right: 0; font-family: "Montserrat", var(--guide-font, "Pretendard"), sans-serif;
+      font-variant-numeric: tabular-nums; font-weight: 600; text-align: center; white-space: nowrap;
+    }
+    .cnt-fee-table tbody tr:last-child td { border-bottom: 0; }
+    .cnt-fee-table td.fee-cat {
+      font-weight: 700; background: var(--bg-sub); width: 22%; white-space: nowrap;
+    }
+    .cnt-fee-table tr.fee-cat-last td.fee-cat { border-bottom: 0; }
+    .cnt-fee-note {
+      margin: 8px 0 0; font-size: 12px; font-weight: 600; color: var(--muted);
+    }
+
+    /* Section 2: 뉴스 데이터 공급 마퀴 배너 (데모 스타일) */
+    .cnt-strip { padding: 56px 0; border-bottom: 1px solid var(--line); background: var(--bg); overflow: hidden; }
+    .cnt-strip-head {
+      display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 28px;
+    }
+    .cnt-strip-head h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.025em; color: var(--text); }
+    .cnt-strip-head p { margin: 0; font-size: 14px; color: var(--muted); }
+    .cnt-marquee {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .cnt-track {
+      display: flex; width: max-content; animation: brand-flow 48s linear infinite;
+    }
+    .cnt-marquee:hover .cnt-track { animation-play-state: paused; }
+    .cnt-logo {
+      flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+      height: 72px; padding: 0 40px;
+    }
+    .cnt-logo img { display: block; width: auto; max-width: 170px; object-fit: contain; }
+    @media (prefers-color-scheme: dark) {
+      body[data-guide-theme] .cnt-logo {
+        background: #ffffff; border-radius: 10px; height: 60px; padding: 0 24px; margin: 6px 10px;
+      }
+    }
+
+    /* Section 3: 자주 묻는 질문 & 하단 문의 스트립 */
+    .cnt-faq-sec { padding: 88px 0; background: var(--bg-sub); border-bottom: 1px solid var(--line); scroll-margin-top: 80px; }
+    .cnt-faq-lead { margin: 12px 0 0; font-size: 15px; line-height: 1.7; color: var(--muted); }
+    .bdx-faq {
+      border-top: 2px solid var(--text); background: var(--guide-card, var(--bg));
+      border-radius: 0 0 20px 20px; padding: 0 24px;
+    }
+    .bdx-faq details { border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent); }
+    .bdx-faq details:last-child { border-bottom: 0; }
+    .bdx-faq summary {
+      list-style: none; padding: 22px 0; display: flex; align-items: center; gap: 18px; cursor: pointer;
+    }
+    .bdx-faq summary::-webkit-details-marker { display: none; }
+    .bdx-faq .q { font-size: 14px; font-weight: 800; color: var(--accent); width: 30px; flex: none; }
+    .bdx-faq summary b { font-size: 16px; font-weight: 700; line-height: 1.5; color: var(--text); }
+    .bdx-faq .pm {
+      position: relative; width: 32px; height: 32px; border-radius: 999px; margin-left: auto; flex: none;
+      border: 1px solid var(--line); transition: background .2s ease, border-color .2s ease;
+    }
+    .bdx-faq .pm::before, .bdx-faq .pm::after {
+      content: ""; position: absolute; left: 9px; top: 14px; width: 12px; height: 2px;
+      background: var(--text); transition: transform .22s ease, background .2s ease;
+    }
+    .bdx-faq .pm::after { transform: rotate(90deg); }
+    .bdx-faq details[open] .pm {
+      background: linear-gradient(90deg, #FF7A00 0%, #E55204 100%); border-color: transparent;
+    }
+    .bdx-faq details[open] .pm::before,
+    .bdx-faq details[open] .pm::after { background: #fff; }
+    .bdx-faq details[open] .pm::after { transform: rotate(0deg); }
+    .bdx-faq details p {
+      margin: 0; padding: 0 48px 24px; font-size: 14px; line-height: 1.8; color: var(--muted);
+    }
+    .bdx-cta-strip {
+      margin-top: 32px; display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; flex-wrap: wrap; padding: 26px 30px; border-radius: 18px;
+      background: var(--guide-card, var(--bg));
+      border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+    }
+    .bdx-cta-strip strong { display: block; font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .bdx-cta-strip p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .bdx-cta-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Section 4: 다른 사업 영역 둘러보기 (Prev / Next) */
+    .bdn { padding: 80px 0; background: var(--bg-sub); border-bottom: 1px solid var(--line); }
+    .bdn-head {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px;
+    }
+    .bdn-head h3 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.025em; color: var(--text); }
+    .bdn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .bdn-card {
+      appearance: none; width: 100%; font: inherit; color: inherit; cursor: pointer; text-align: left;
+      display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 22px;
+      padding: 16px; border-radius: 20px; background: var(--guide-card, var(--bg));
+      border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .bdn-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .bdn-card.next { grid-template-columns: 1fr 150px; text-align: right; }
+    .bdn-card.next .bdn-ph { order: 2; }
+    .bdn-ph {
+      height: 104px; border-radius: 14px; background: var(--area-photo) center / cover no-repeat, var(--bg-sub);
+    }
+    .bdn-dir { display: block; font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .bdn-title { display: block; font-size: 19px; font-weight: 800; letter-spacing: -0.025em; color: var(--text); }
+    .bdn-title .cnt-en { font-size: 14px; color: var(--muted); font-weight: 700; margin-right: 6px; }
+    .bdn-sub { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    @media (max-width: 1024px) {
+      .bda-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (max-width: 768px) {
+      .bda-hero { padding: 28px 0 56px; }
+      .bda-meta { margin-bottom: 32px; }
+      .bda-slogan { font-size: 17px; }
+      .bda-sum { font-size: 14px; }
+      .cnt-sec, .cnt-faq-sec, .bdn { padding: 52px 0; }
+      .cnt-row { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
+      .cnt-lead h3 { font-size: 21px; }
+      .cnt-logo { height: 60px; padding: 0 24px; }
+      .bdx-faq { padding: 0 16px; }
+      .bdx-faq details p { padding: 0 0 20px; }
+      .bdx-cta-strip { padding: 22px; }
+      .bdn-grid { grid-template-columns: 1fr; }
+      .bdn-card, .bdn-card.next {
+        grid-template-columns: 96px 1fr; text-align: left; gap: 16px; padding: 12px;
+      }
+      .bdn-card.next .bdn-ph { order: 0; }
+      .bdn-ph { height: 80px; }
+      .cnt-fee-table { font-size: 12px; }
+      .cnt-fee-table thead th, .cnt-fee-table tbody td { padding: 7px 6px; }
+    }
+
     .brand-home { display:inline-flex; align-items:center; min-height:44px; cursor:pointer; }
     .brand-home img { width:clamp(110px,12vw,150px); height:auto; }
     .brand-footer { display:flex; flex-wrap:wrap; gap:22px; align-items:center; }
@@ -1507,7 +1823,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <button type="button" onclick="navigate('contact')" class="guide-primary btn-roll roll-trigger px-4 py-2.5 rounded text-xs font-bold text-white cursor-pointer" style="background:var(--guide-action-bg,var(--accent))">
           <span class="roll-text" data-site-copy="header-inquiry" data-text="사업 문의하기"><span>사업 문의하기</span></span>
         </button>
-        <a class="service-action header-purchase-link" data-site-copy="header-purchase" href="https://moneymoeungu.github.io/mk-content-purchase-site/" target="_blank" rel="noopener noreferrer" aria-label="기사 단건 구매 문의 (새 탭)">기사 단건 구매 문의</a>
+        <a class="service-action header-purchase-link" data-site-copy="header-purchase" href="https://docs.google.com/spreadsheets/d/1FKZWKnEcZDsWs3LIHtQL68Hd2L8L7Ai7/edit?gid=1290053706#gid=1290053706" target="_blank" rel="noopener noreferrer" aria-label="기사 단건 구매 문의 (새 탭)">기사 단건 구매 문의</a>
       </div>
     </div>
   </header>
@@ -2241,7 +2557,7 @@ const SERVICE_LINKS = {
   "portal-news": "",
   "securities-news": "",
   "article-purchase": document.querySelector(".header-purchase-link").href,
-  "article-application": "https://moneymoeungu.github.io/mk-content-purchase-site/#forms-section",
+  "article-application": "https://docs.google.com/spreadsheets/d/1FKZWKnEcZDsWs3LIHtQL68Hd2L8L7Ai7/edit?gid=1290053706#gid=1290053706",
   "copyright": "",
   "editorial-partnership": "",
 
@@ -2352,21 +2668,18 @@ function renderBusinessHubPage() {
 
 function openDirectoryService(key, service) {
   navigate("business-detail", key);
-  if (currentServiceLayout === "accordion") {
-    const target = document.getElementById("service-" + service)?.querySelector(".service-trigger");
-    if (target) {
-      expandServiceDetail(target, true);
-      target.focus({preventScroll:true});
-      target.scrollIntoView({block:"start", behavior:"instant"});
-    }
+  const el = document.getElementById("service-" + service);
+  if (!el) return;
+  const target = el.querySelector(".service-trigger");
+  if (target) {
+    expandServiceDetail(target, true);
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"start", behavior:"instant"});
     return;
   }
-  const el = document.getElementById("service-" + service);
-  if (el) {
-    el.scrollIntoView({block:"start", behavior:"instant"});
-    el.classList.add("svc-flash");
-    setTimeout(() => el.classList.remove("svc-flash"), 1400);
-  }
+  el.scrollIntoView({block:"start", behavior:"instant"});
+  el.classList.add("svc-flash");
+  setTimeout(() => el.classList.remove("svc-flash"), 1400);
 }
 
 function bindDirectory(list) {
@@ -3180,8 +3493,272 @@ function connectDownloads(root) {
   }
 }
 
+
+const CONTENT_DEMO_FAQS = [
+  {
+    q: "기업 홈페이지나 유튜브 영상, 홍보 인쇄물에 매경 기사를 인용하려면 어떻게 해야 하나요?",
+    a: "개별 기사(텍스트·사진·지면 PDF)를 재사용하시는 경우 '기사 단건 구매' 절차를 통해 적법한 콘텐츠 사용허가서를 발급받으실 수 있습니다. 본문의 [콘텐츠 사용료 확인] 표에서 용도별 기준 단가를 확인하시고 [기사 단건 구매 문의] 또는 [콘텐츠 구매 신청서 작성]을 통해 접수하실 수 있습니다."
+  },
+  {
+    q: "사내 인트라넷이나 사내 뉴스레터에 매일경제 기사를 정기 게재할 수 있나요?",
+    a: "단순 URL 링크 공유를 넘어 기사 원문이나 요약본을 사내 게시판·뉴스레터에 정기 공유하시려면 저작권 이용 허락 또는 뉴스 공급 계약이 필요합니다. 이용 인원과 게재 방식, 희망 섹션을 남겨주시면 맞춤형 공급 방안을 안내해 드립니다."
+  },
+  {
+    q: "AI 서비스 답변 생성이나 검색 연동용 뉴스 데이터 계약은 어떤 절차로 진행되나요?",
+    a: "활용 목적(검색·생성형 AI 답변 인용 등), 필요한 데이터 범위(실시간 피드 또는 과거 아카이브), 서비스 형태를 먼저 확인한 뒤 데이터 제공 규격과 라이선스 조건을 협의하여 계약을 체결합니다."
+  },
+  {
+    q: "닛케이텔레콤은 일본 본사에 직접 신청하지 않고 국내에서 바로 가입할 수 있나요?",
+    a: "네. 국내 유료 회원 가입은 공식 제휴사인 매경미디어그룹을 통해서만 가능하며, 한국어 상담을 통해 계정 수와 이용 빈도에 맞는 요금제 안내부터 계약·이용 지원까지 편리하게 진행하실 수 있습니다. (가입 문의: 02-2000-5429)"
+  }
+];
+
+function renderContentFeeToggle() {
+  return `
+    <details class="cnt-fee-details">
+      <summary class="cnt-fee-summary">
+        <span class="cnt-fee-summary-left">
+          <span class="cnt-fee-dot" aria-hidden="true"></span>
+          <span>콘텐츠 사용료 확인</span>
+          <span class="cnt-fee-sub">(1년 단위 사용 계약)</span>
+        </span>
+        <span class="cnt-fee-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="cnt-fee-body">
+        <p class="cnt-fee-guide">사용 용도별 비용은 아래 표를 참고해주시기 바랍니다.</p>
+        <div class="cnt-fee-caption">
+          <strong>콘텐츠 사용료 <span>(1년 단위 사용 계약)</span></strong>
+          <span>(단위: 원)</span>
+        </div>
+        <div class="cnt-fee-table-wrap">
+          <table class="cnt-fee-table">
+            <thead>
+              <tr>
+                <th scope="col">사용처</th>
+                <th scope="col">용도</th>
+                <th scope="col">건당 사용료</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="3" class="fee-cat">방송</td>
+                <td>TV/OTT</td>
+                <td>800,000</td>
+              </tr>
+              <tr>
+                <td>유튜브</td>
+                <td>500,000</td>
+              </tr>
+              <tr>
+                <td>영화</td>
+                <td>1,000,000</td>
+              </tr>
+              <tr>
+                <td rowspan="2" class="fee-cat">출판</td>
+                <td>도서</td>
+                <td>350,000</td>
+              </tr>
+              <tr>
+                <td>학술지, 교과서 등</td>
+                <td>150,000</td>
+              </tr>
+              <tr>
+                <td rowspan="4" class="fee-cat">온라인 게재</td>
+                <td>홈페이지</td>
+                <td>300,000</td>
+              </tr>
+              <tr>
+                <td>SNS(블로그, 인스타그램, 페이스북)</td>
+                <td>500,000</td>
+              </tr>
+              <tr>
+                <td>뉴스레터</td>
+                <td>300,000</td>
+              </tr>
+              <tr>
+                <td>사내 인트라넷</td>
+                <td>300,000</td>
+              </tr>
+              <tr class="fee-cat-last">
+                <td rowspan="3" class="fee-cat">광고/홍보</td>
+                <td>오프라인 광고 소재 제작</td>
+                <td>3,000,000</td>
+              </tr>
+              <tr>
+                <td>인쇄물(팜플렛, 브로슈어 등)</td>
+                <td>700,000</td>
+              </tr>
+              <tr>
+                <td>전시회 활용</td>
+                <td>600,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cnt-fee-note">*무단 사용 적발시 30배의 배상금 청구 및 법적 조치</p>
+      </div>
+    </details>`;
+}
+
+function renderContentPointDemo(point) {
+  const purchaseHref = serviceHref("article-purchase");
+  const appHref = serviceHref("article-application") || purchaseHref;
+  const isPurchase = point.id === "article-purchase";
+  const hasActions = Boolean((point.id && serviceHref(point.id)) || point.phone || point.pdf);
+  return `
+    <div class="cnt-pt">
+      <h4>${point.title}</h4>
+      <p>${point.text}</p>
+      ${hasActions ? `<div class="cnt-links">
+        ${point.phone ? `<a class="cnt-phone" href="tel:${escapeMarkup(point.phone.replace(/[^\d+]/g, ""))}">가입 문의 <b>${escapeMarkup(point.phone)}</b></a>` : ""}
+        ${isPurchase && purchaseHref ? `<a class="cnt-link primary" href="${purchaseHref}" target="_blank" rel="noopener noreferrer">${point.label || "기사 단건 구매 문의"} <span aria-hidden="true">↗</span></a>` : ""}
+        ${isPurchase && appHref ? `<a class="cnt-link" href="${appHref}" target="_blank" rel="noopener noreferrer">${point.extra?.label || "콘텐츠 구매 신청서 작성"} <span aria-hidden="true">↗</span></a>` : ""}
+        ${!isPurchase && point.id && serviceHref(point.id) ? `<a class="cnt-link primary" href="${serviceHref(point.id)}" target="_blank" rel="noopener noreferrer">${point.label || point.title + " 자세히 보기"} <span aria-hidden="true">↗</span></a>` : ""}
+        ${point.pdf ? `<a class="cnt-link" data-pdf="${point.pdf}" download="${point.pdfName}">${point.pdfLabel} <span aria-hidden="true">↓</span></a>` : ""}
+      </div>` : ""}
+      ${isPurchase ? renderContentFeeToggle() : ""}
+    </div>`;
+}
+
+function renderContentDemoDetailPage(b) {
+  const total = BUSINESS_DATA.length;
+  const idx = Math.max(0, BUSINESS_DATA.findIndex(item => item.key === b.key));
+  const prevIdx = (idx - 1 + total) % total;
+  const nextIdx = (idx + 1) % total;
+  const prevBiz = BUSINESS_DATA[prevIdx];
+  const nextBiz = BUSINESS_DATA[nextIdx];
+  const fmt2 = n => String(n + 1).padStart(2, "0");
+  const purchaseHref = serviceHref("article-purchase");
+  const partnerLogos = copy => NEWS_PARTNERS.map(p => `<span class="cnt-logo"${copy ? ' aria-hidden="true"' : ' role="listitem"'}><img src="${p.logo}" alt="${copy ? "" : escapeMarkup(p.name)}" style="height:${p.h}px" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'${escapeMarkup(p.name)}'}))"></span>`).join("");
+
+  return `
+    <section class="bda-hero">
+      <div class="container-mk">
+        <div class="bda-meta">
+          <button type="button" class="bd-crumb" onclick="navigate('business')">← 사업 영역</button>
+          <span class="bda-meta-idx cnt-en"><b>${fmt2(idx)}</b> / ${fmt2(total - 1)}</span>
+        </div>
+        <div class="bda-grid">
+          <div>
+            <span class="bd-eng cnt-en">CONTENT SOLUTION</span>
+            <h1 class="bda-h1">콘텐츠</h1>
+          </div>
+          <div class="bda-txt">
+            <p class="bda-slogan">${b.slogan}</p>
+            <p class="bda-sum">${b.summary}</p>
+            <div class="bd-chips">
+              ${b.services.map(s => `<span>${s.title}</span>`).join("")}
+            </div>
+            ${purchaseHref ? `<div class="bdx-actions">
+              <a class="bd-btn" href="${purchaseHref}" target="_blank" rel="noopener noreferrer">기사 단건 구매 문의 <span aria-hidden="true">↗</span></a>
+            </div>` : ""}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cnt-sec" aria-labelledby="service-detail-title">
+      <div class="container-mk">
+        <div class="bdx-head bdx-head-row">
+          <h2 class="sec-h2 m-0" id="service-detail-title">${b.serviceHeading || "콘텐츠 사업 영역"}</h2>
+          <a class="bdx-jump" href="#bdx-faq-content" onclick="scrollToService(event, 'bdx-faq-content')">자주 묻는 질문 보기 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="cnt-mag">
+          ${b.services.map((service, i) => {
+            const points = service.points || SERVICE_DETAILS[service.key] || [];
+            return `
+              <article class="cnt-row" id="service-${service.key}">
+                <div class="cnt-lead">
+                  <span class="no cnt-en">${fmt2(i)}</span>
+                  <h3>${service.title}</h3>
+                  <p>${service.desc}</p>
+                </div>
+                <div class="cnt-list">
+                  ${points.map(pt => renderContentPointDemo(pt)).join("")}
+                </div>
+              </article>`;
+          }).join("")}
+        </div>
+      </div>
+    </section>
+
+    <section class="cnt-strip" aria-labelledby="partner-strip-title">
+      <div class="container-mk cnt-strip-head">
+        <h3 id="partner-strip-title">뉴스 데이터 공급</h3>
+        <p>주요 증권사 HTS·MTS에 매경 뉴스를 공급하고 있습니다.</p>
+      </div>
+      <div class="cnt-marquee" role="list" aria-label="뉴스 데이터 공급 증권사">
+        <div class="cnt-track">
+          ${partnerLogos(false)}
+          ${partnerLogos(true)}
+        </div>
+      </div>
+    </section>
+
+    <section class="cnt-faq-sec" id="bdx-faq-content" tabindex="-1" aria-labelledby="cnt-faq-title">
+      <div class="container-mk">
+        <div class="bdx-head">
+          <h2 class="sec-h2 m-0" id="cnt-faq-title">자주 묻는 질문</h2>
+          <p class="cnt-faq-lead">콘텐츠 사업 도입·계약 전 실무자분들이 가장 자주 문의하시는 핵심 안내 사항입니다.</p>
+        </div>
+        <div class="bdx-faq">
+          ${CONTENT_DEMO_FAQS.map((item, i) => `
+            <details${i === 0 ? " open" : ""}>
+              <summary>
+                <span class="q cnt-en">Q${i + 1}</span>
+                <b>${escapeMarkup(item.q)}</b>
+                <span class="pm" aria-hidden="true"></span>
+              </summary>
+              <p>${escapeMarkup(item.a)}</p>
+            </details>`).join("")}
+        </div>
+        <div class="bdx-cta-strip">
+          <div>
+            <strong>검토 중인 이용 목적이나 협업 조건이 있으신가요?</strong>
+            <p>희망하시는 활용 범위와 일정을 남겨주시면 ${b.team}에서 확인 후 신속히 안내해 드립니다.</p>
+          </div>
+          <div class="bdx-cta-btns">
+            <button type="button" class="bd-btn" onclick="navigate('contact', 'content')">콘텐츠 사업 문의하기</button>
+            ${purchaseHref ? `<a class="bd-btn ghost" href="${purchaseHref}" target="_blank" rel="noopener noreferrer">기사 단건 구매 문의 <span aria-hidden="true">↗</span></a>` : ""}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bdn" aria-label="다른 사업 영역 둘러보기">
+      <div class="container-mk">
+        <div class="bdn-head">
+          <h3>다른 사업 영역 둘러보기</h3>
+          <button type="button" class="bd-crumb" onclick="navigate('business')">사업 영역 전체 보기</button>
+        </div>
+        <div class="bdn-grid">
+          <button type="button" class="bdn-card prev" onclick="navigate('business-detail', '${prevBiz.key}')">
+            <div class="bdn-ph" data-area="${prevBiz.key}" aria-hidden="true"></div>
+            <div>
+              <span class="bdn-dir">← 이전 사업</span>
+              <span class="bdn-title"><span class="cnt-en">${fmt2(prevIdx)}</span>${prevBiz.name.replace(/\s*사업$/, "")}</span>
+              <span class="bdn-sub">${prevBiz.slogan}</span>
+            </div>
+          </button>
+          <button type="button" class="bdn-card next" onclick="navigate('business-detail', '${nextBiz.key}')">
+            <div class="bdn-ph" data-area="${nextBiz.key}" aria-hidden="true"></div>
+            <div>
+              <span class="bdn-dir">다음 사업 →</span>
+              <span class="bdn-title"><span class="cnt-en">${fmt2(nextIdx)}</span>${nextBiz.name.replace(/\s*사업$/, "")}</span>
+              <span class="bdn-sub">${nextBiz.slogan}</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    ${renderDarkCta("content", "콘텐츠 사업에 대해 궁금한 점이 있으신가요?")}
+  `;
+}
+
 function renderBusinessDetailPage() {
   const b = BUSINESS_DATA.find(business => business.key === currentBizKey) || BUSINESS_DATA[0];
+  if (b.key === "content") return renderContentDemoDetailPage(b);
   const showP1 = document.getElementById("toggleP1")?.checked;
   const p1GuideSection = showP1 ? `
     <section class="section-mk" style="background:var(--accent-soft)">
@@ -3507,7 +4084,7 @@ function revealOnScroll(root) {
   const selector = "h1,h2,h3,h4,p,dt,dd,label,form fieldset,form > div,.model-map,.directory-services li,.directory-name,.directory-summary,.business-case,.business-lead,.service-points li,.profile-links,.brand-strip-header,.service-actions,.case-jump";
   const candidates = [...root.querySelectorAll(selector)];
   for (const block of candidates) {
-    if (block.closest(".cf-card,.brand-track,.model-map > *") || block.parentElement.closest(selector)) continue;
+    if (block.closest(".cf-card,.brand-track,.cnt-track,details,.model-map > *") || block.parentElement.closest(selector)) continue;
     block.classList.add("reveal-pending");
     sectionObserver.observe(block);
   }
