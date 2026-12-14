@@ -1135,6 +1135,205 @@
     .bdx-cta-strip p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
     .bdx-cta-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 
+
+    /* ===== 홍보·마케팅 상세 & [매일경제 GEO를 선택해야 하는 이유] 에디토리얼 섹션 ===== */
+    .cnt-lead .cnt-links { margin-top: 20px; }
+    .cnt-step-tag {
+      display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.03em;
+      color: var(--accent); margin-bottom: 5px;
+    }
+
+    .geo-why-board {
+      border-top: 2px solid var(--text);
+      background: var(--guide-card, var(--bg));
+      border-radius: 0 0 20px 20px;
+      border-left: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+      border-right: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+      overflow: hidden;
+    }
+    .geo-why-block {
+      padding: clamp(28px, 3.8vw, 44px) clamp(22px, 3.6vw, 42px);
+      border-bottom: 1px solid var(--line);
+    }
+    .geo-why-block:last-child { border-bottom: 0; }
+    .geo-why-split {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: clamp(24px, 4vw, 52px); align-items: center;
+    }
+    .geo-why-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.05em;
+      color: var(--accent); margin-bottom: 12px;
+    }
+    .geo-why-copy h3 {
+      margin: 0 0 14px; font-size: clamp(21px, 2.3vw, 27px); font-weight: 800;
+      line-height: 1.38; letter-spacing: -0.032em; color: var(--text);
+    }
+    .geo-why-copy h3 em {
+      font-style: normal; color: var(--accent);
+    }
+    .geo-why-copy p {
+      margin: 0; font-size: 15px; line-height: 1.76; color: var(--muted);
+    }
+
+    /* [1번 이미지] 한국언론진흥재단 AI 가시성 측정 실험 비교 차트 & 표 */
+    .geo-chart-card {
+      background: var(--bg-sub);
+      border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+      border-radius: 16px;
+      padding: 24px 26px 20px;
+    }
+    .geo-chart-head {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      padding-bottom: 14px; margin-bottom: 18px;
+      border-bottom: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--line));
+    }
+    .geo-chart-title {
+      font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--text);
+    }
+    .geo-chart-title span { color: var(--accent); margin-right: 4px; }
+    .geo-chart-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; color: #fff;
+      background: linear-gradient(90deg, #FF7A00 0%, #E55204 100%);
+    }
+    .geo-bars { display: flex; flex-direction: column; gap: 13px; }
+    .geo-bar-row {
+      display: grid; grid-template-columns: 78px minmax(0, 1fr) 72px;
+      align-items: center; gap: 12px;
+    }
+    .geo-bar-label {
+      font-size: 13.5px; font-weight: 600; color: var(--muted);
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .geo-bar-row.is-mk .geo-bar-label {
+      font-size: 14.5px; font-weight: 800; color: var(--accent);
+    }
+    .geo-bar-track {
+      height: 32px; border-radius: 8px;
+      background: color-mix(in srgb, var(--line) 50%, transparent);
+      overflow: hidden; position: relative;
+    }
+    .geo-bar-row.is-mk .geo-bar-track { height: 40px; border-radius: 10px; }
+    .geo-bar-fill {
+      height: 100%; border-radius: inherit;
+      background: color-mix(in srgb, var(--muted) 38%, var(--line));
+      display: flex; align-items: center; justify-content: flex-end; padding-right: 12px;
+    }
+    .geo-bar-row.is-mk .geo-bar-fill {
+      background: linear-gradient(90deg, #FFA24C 0%, #FF7A00 52%, #E55204 100%);
+    }
+    .geo-rank-chip {
+      font-size: 11px; font-weight: 800; color: #fff;
+      background: rgba(0, 0, 0, 0.22); padding: 2px 8px; border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .geo-bar-val {
+      text-align: right; font-size: 14px; font-weight: 700; color: var(--muted);
+      font-family: "Montserrat", var(--guide-font, "Pretendard"), sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .geo-bar-row.is-mk .geo-bar-val {
+      font-size: 18px; font-weight: 800; color: var(--accent);
+    }
+    .geo-chart-source {
+      margin: 16px 0 0; padding-top: 12px;
+      border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+      font-size: 11.5px; line-height: 1.55; color: var(--muted);
+    }
+
+    /* [2번 이미지] 저널리즘 인용 비중 지표 + 공신력·신뢰성·전문성 3대 핵심 강점 표 */
+    .geo-stat-cards {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .geo-stat-box {
+      padding: 22px 22px 20px; border-radius: 16px;
+      background: var(--bg-sub);
+      border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .geo-stat-box.is-highlight {
+      background: color-mix(in srgb, var(--accent) 7%, var(--guide-card, var(--bg)));
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    }
+    .geo-stat-kicker {
+      font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.4;
+    }
+    .geo-stat-box.is-highlight .geo-stat-kicker { color: var(--accent); }
+    .geo-stat-num {
+      display: flex; align-items: baseline; gap: 8px;
+      font-family: "Montserrat", var(--guide-font, "Pretendard"), sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(32px, 3.4vw, 42px); font-weight: 800; line-height: 1.05;
+      letter-spacing: -0.03em; color: var(--text);
+    }
+    .geo-stat-box.is-highlight .geo-stat-num { color: var(--accent); }
+    .geo-stat-delta {
+      font-size: 12px; font-weight: 800; color: #fff;
+      background: linear-gradient(90deg, #FF7A00 0%, #E55204 100%);
+      padding: 3px 8px; border-radius: 999px; letter-spacing: 0;
+    }
+    .geo-stat-desc {
+      margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted);
+    }
+
+    .geo-pillars-table {
+      margin-top: 28px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1.5px solid var(--text);
+      border-bottom: 1px solid var(--line);
+      background: var(--guide-card, var(--bg));
+    }
+    .geo-pillar-cell {
+      padding: 24px 24px 22px;
+      border-right: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .geo-pillar-cell:first-child { padding-left: 4px; }
+    .geo-pillar-cell:last-child { border-right: 0; padding-right: 4px; }
+    .geo-pillar-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .geo-pillar-title {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: 18px; font-weight: 800; letter-spacing: -0.025em; color: var(--text);
+    }
+    .geo-pillar-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: color-mix(in srgb, var(--accent) 12%, var(--bg-sub));
+      color: var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; flex: none;
+    }
+    .geo-pillar-en {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: var(--muted);
+    }
+    .geo-pillar-desc {
+      margin: 0; font-size: 14.5px; line-height: 1.68; color: var(--muted);
+    }
+    .geo-pillar-desc strong {
+      color: var(--text); font-weight: 800;
+      box-shadow: inset 0 -7px 0 color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+
+    @media (max-width: 960px) {
+      .geo-why-split { grid-template-columns: 1fr; gap: 22px; }
+      .geo-pillars-table { grid-template-columns: 1fr; }
+      .geo-pillar-cell, .geo-pillar-cell:first-child, .geo-pillar-cell:last-child {
+        padding: 20px 0; border-right: 0; border-bottom: 1px solid var(--line);
+      }
+      .geo-pillar-cell:last-child { border-bottom: 0; padding-bottom: 4px; }
+    }
+    @media (max-width: 640px) {
+      .geo-why-block { padding: 24px 18px; }
+      .geo-chart-card { padding: 18px 16px 16px; }
+      .geo-bar-row { grid-template-columns: 66px minmax(0, 1fr) 62px; gap: 8px; }
+      .geo-bar-row.is-mk .geo-bar-val { font-size: 16px; }
+      .geo-stat-cards { grid-template-columns: 1fr; gap: 10px; }
+      .geo-stat-box { padding: 18px; }
+    }
+
     /* Section 4: 다른 사업 영역 둘러보기 (Prev / Next) */
     .bdn { padding: 80px 0; background: var(--bg-sub); border-bottom: 1px solid var(--line); }
     .bdn-head {
@@ -1991,7 +2190,7 @@ const BUSINESS_DATA = [
     summary: "MK Pick GEO와 통합 미디어 홍보로 타깃 접점에 맞춘 커뮤니케이션을 설계합니다.",
     keywords: ["MK Pick GEO", "통합 미디어 홍보"],
     services: [
-      { key: "mk-pick-geo", title: "MK Pick GEO", desc: "기업의 제품·기술과 브랜드 사례를 기사형 콘텐츠로 기획하고, 생성형 AI 검색에서 기업 정보가 발견될 수 있도록 콘텐츠를 최적화합니다.", linkLabel: "MK Pick 게재 사례 보기" },
+      { key: "mk-pick-geo", title: "MK Pick GEO", desc: "GEO 성공 필수 요인을 모두 아우르는 A·B·C 단계 올인원 솔루션으로, 브랜드 웹사이트 진단과 고객 VoC 데이터 분석부터 전용 브랜드관 콘텐츠 게재, AI 인용 노출 모니터링까지 브랜드의 AI 가시성을 극대화합니다.", linkLabel: "MK Pick 사이트 바로가기" },
       { key: "media-pr", title: "통합 미디어 홍보", desc: "신문·방송·디지털 미디어를 연계해 기업의 핵심 메시지와 성과를 신뢰도 높게 확산합니다." }
     ],
     artSvg: `<svg viewBox="0 0 120 120" class="w-24 h-24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -2589,9 +2788,11 @@ const SERVICE_LINKS = {
 
 const SERVICE_DETAILS = {
   "mk-pick-geo": [
-    { title: "기업 콘텐츠 기획", text: "제품·기술, 고객 성공 사례, 브랜드 스토리를 독자가 찾는 정보 중심으로 구성합니다." },
-    { title: "MK Pick 게재", text: "제작한 콘텐츠는 매일경제의 기업 정보 플랫폼 MK Pick에서 확인할 수 있습니다." },
-    { title: "AI 노출 모니터링", text: "생성형 AI 검색에서 브랜드와 콘텐츠의 노출을 모니터링하고 결과를 리포트로 제공합니다." }
+    { step: "솔루션 A · 진단", title: "브랜드 웹사이트 SEO·GEO 진단", text: "종합적 SEO 진단 및 항목별 개선 가이드를 제공하고, 고객 여정별 질문 추출·AI 모델별 최적화 점수 측정·콘텐츠 개선안 및 FAQ 추출 컨설팅을 수행합니다." },
+    { step: "솔루션 B · 분석", title: "브랜드 VoC 데이터 분석", text: "12개 오디언스 세그먼트를 멀티채널 데이터에서 수집해 USP·경쟁사 비교 및 정보 획득 경로를 분석하고, GEO를 위한 고객 FAQ 자동 생성과 500+ 키워드 트렌드 분석 인사이트를 제공합니다." },
+    { step: "솔루션 C · 콘텐츠 생성", title: "GEO 최적화 콘텐츠 생성", text: "MK NewsEditor로 생성형 AI가 신뢰하고 인용하기 좋아하는 구조의 기사형 브랜드 콘텐츠를 제작합니다." },
+    { step: "솔루션 C · 브랜드관 구축", title: "MK Pick 게재", text: "기업 전용 브랜드관을 개설해 콘텐츠를 게재합니다. AI 검색엔진이 신뢰하는 매일경제 도메인(MK Pick)에 브랜드 공식 정보 채널을 구축합니다." },
+    { step: "솔루션 C · 성과 대시보드", title: "AI 인용 노출 모니터링", text: "ChatGPT·Gemini 기반 AI 답변 인용 빈도를 모니터링하고, AI 노출 성과를 확인할 수 있는 전용 대시보드를 제공합니다." }
   ],
   "media-pr": [{ title: "메시지와 채널 설계", text: "기업 소식과 주요 성과를 정리하고, 대상과 메시지에 맞는 신문·방송·디지털 접점을 구성합니다." }],
   "executive-education": [{ title: "경영진 교육과 교류", text: "최신 경영 이슈를 다루는 교육과 리더 간 교류를 묶어 과정을 운영합니다." }],
@@ -3306,7 +3507,7 @@ const BUSINESS_FAQS = {
     },
     {
       q: "제작된 콘텐츠의 실제 게재 사례를 미리 확인해 볼 수 있나요?",
-      a: "위 서비스 안내 영역의 [MK Pick 게재 사례 보기] 링크와 [MK Pick 상품소개서 다운로드 (PDF)] 버튼을 통해 실제 발행 형태와 세부 구성을 바로 확인하실 수 있습니다."
+      a: "위 서비스 안내 영역의 [MK Pick 사이트 바로가기] 링크와 [MK Pick 상품소개서 다운로드 (PDF)] 버튼을 통해 실제 발행 형태와 세부 구성을 바로 확인하실 수 있습니다."
     }
   ],
   education: [
@@ -3607,6 +3808,7 @@ function renderContentPointDemo(point) {
   const hasActions = Boolean((point.id && serviceHref(point.id)) || point.phone || point.pdf);
   return `
     <div class="cnt-pt">
+      ${point.step ? `<span class="cnt-step-tag">${escapeMarkup(point.step)}</span>` : ""}
       <h4>${point.title}</h4>
       <p>${point.text}</p>
       ${hasActions ? `<div class="cnt-links">
@@ -3756,9 +3958,246 @@ function renderContentDemoDetailPage(b) {
   `;
 }
 
+
+function renderPrWhyGeoSection(b, pickHref) {
+  return `
+    <section class="cnt-faq-sec geo-why-sec" id="bdx-why-geo" tabindex="-1" aria-labelledby="geo-why-title">
+      <div class="container-mk">
+        <div class="bdx-head">
+          <span class="bd-eng cnt-en">WHY MAEIL BUSINESS GEO</span>
+          <h2 class="sec-h2 m-0" id="geo-why-title">매일경제 GEO를 선택해야 하는 이유</h2>
+          <p class="cnt-faq-lead">생성형 AI는 검증된 저널리즘 도메인을 신뢰 근거로 삼으며, 매일경제는 국내 언론사 중 AI 검색 인용률 1위를 기록하고 있습니다.</p>
+        </div>
+
+        <div class="geo-why-board">
+          <!-- Part 1: 1번 이미지 (AI 검색 등장 언론사 1위 & 한국언론진흥재단 실험 결과) -->
+          <div class="geo-why-block">
+            <div class="geo-why-split">
+              <div class="geo-why-copy">
+                <span class="geo-why-eyebrow cnt-en">01 · AI SEARCH CITATION NO.1</span>
+                <h3>‘매일경제’는 <em>AI 검색에서 가장 많이 등장한 언론사 1위</em>로, AI 인용률 최상위 경제지입니다.</h3>
+                <p>한국언론진흥재단에서 국내 언론사 뉴스의 AI 답변 출처 인용률을 조사한 실험 결과, 매일경제는 기성 언론사 중 1위를 기록했습니다. AI 인용률이 높은 경제지 중에서도 ‘매일경제’는 가장 높은 인용률을 자랑합니다.</p>
+              </div>
+
+              <div class="geo-chart-card" role="region" aria-label="한국언론진흥재단 AI 가시성 측정 실험 결과">
+                <div class="geo-chart-head">
+                  <strong class="geo-chart-title"><span>[한국언론진흥재단]</span> AI 가시성 측정 실험</strong>
+                  <span class="geo-chart-badge">기성 언론사 1위</span>
+                </div>
+                <div class="geo-bars">
+                  <div class="geo-bar-row is-mk">
+                    <span class="geo-bar-label">매일경제</span>
+                    <div class="geo-bar-track" aria-hidden="true">
+                      <div class="geo-bar-fill" style="width: 100%">
+                        <span class="geo-rank-chip cnt-en">NO.1</span>
+                      </div>
+                    </div>
+                    <span class="geo-bar-val">9.49%</span>
+                  </div>
+                  <div class="geo-bar-row">
+                    <span class="geo-bar-label">B 언론사</span>
+                    <div class="geo-bar-track" aria-hidden="true">
+                      <div class="geo-bar-fill" style="width: 76.4%"></div>
+                    </div>
+                    <span class="geo-bar-val">7.25%</span>
+                  </div>
+                  <div class="geo-bar-row">
+                    <span class="geo-bar-label">A 언론사</span>
+                    <div class="geo-bar-track" aria-hidden="true">
+                      <div class="geo-bar-fill" style="width: 73.5%"></div>
+                    </div>
+                    <span class="geo-bar-val">6.98%</span>
+                  </div>
+                </div>
+                <p class="geo-chart-source">출처: ChatGPT, 정치성향·연령·직업 등을 조합해(n=987) 무작위 질문 생성, 인용링크·더보기링크 출처 분석, 한국언론진흥재단 〈신문과방송〉 11월호(2025)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Part 2: 2번 이미지 (Why 매일경제? 저널리즘 콘텐츠 신뢰도 & 3대 핵심 강점) -->
+          <div class="geo-why-block">
+            <div class="geo-why-split">
+              <div class="geo-why-copy">
+                <span class="geo-why-eyebrow cnt-en">02 · WHY JOURNALISM CONTENT</span>
+                <h3>생성형 AI는 <em>정보의 출처를 판단 근거</em>로 삼습니다. AI가 <em>저널리즘 콘텐츠</em>를 가장 먼저 신뢰하고 인용하는 이유입니다.</h3>
+                <p>AI는 종합적인 정보보다 ‘전문성’과 ‘신뢰할 수 있는 기관’의 데이터를 선호합니다. 또한 저널리즘 콘텐츠 인용 비율은 전체의 27% 가량이며, 최신 정보 요구 시 49%까지 상승합니다.</p>
+              </div>
+
+              <div class="geo-stat-cards" aria-label="생성형 AI 저널리즘 콘텐츠 인용 비중">
+                <div class="geo-stat-box">
+                  <span class="geo-stat-kicker">전체 AI 답변 평균</span>
+                  <div class="geo-stat-num">27%</div>
+                  <p class="geo-stat-desc">생성형 AI 답변 출처 중 저널리즘 콘텐츠 기본 인용 비율</p>
+                </div>
+                <div class="geo-stat-box is-highlight">
+                  <span class="geo-stat-kicker">최신 정보 요구 질문 시</span>
+                  <div class="geo-stat-num">49% <span class="geo-stat-delta">+22%p</span></div>
+                  <p class="geo-stat-desc">최신 기업·산업 이슈 탐색 시 저널리즘 출처 의존도 대폭 상승</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="geo-pillars-table" role="list" aria-label="매일경제 GEO 3대 핵심 경쟁력">
+              <div class="geo-pillar-cell" role="listitem">
+                <div class="geo-pillar-head">
+                  <span class="geo-pillar-title">
+                    <span class="geo-pillar-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                    </span>
+                    공신력
+                  </span>
+                  <span class="geo-pillar-en cnt-en">AUTHORITY</span>
+                </div>
+                <p class="geo-pillar-desc">매일경제는 국내 대표 경제지로 <strong>AI 인용률 1위 언론사</strong>입니다.</p>
+              </div>
+
+              <div class="geo-pillar-cell" role="listitem">
+                <div class="geo-pillar-head">
+                  <span class="geo-pillar-title">
+                    <span class="geo-pillar-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </span>
+                    신뢰성
+                  </span>
+                  <span class="geo-pillar-en cnt-en">DOMAIN TRUST</span>
+                </div>
+                <p class="geo-pillar-desc">AI는 정보의 진위여부 판단 시 <strong>도메인의 ‘신뢰도’</strong>를 최우선으로 봅니다.</p>
+              </div>
+
+              <div class="geo-pillar-cell" role="listitem">
+                <div class="geo-pillar-head">
+                  <span class="geo-pillar-title">
+                    <span class="geo-pillar-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>
+                    </span>
+                    전문성
+                  </span>
+                  <span class="geo-pillar-en cnt-en">EXPERTISE</span>
+                </div>
+                <p class="geo-pillar-desc">AI는 <strong>‘전문 매체’</strong>를 더 신뢰할 만한 정보원으로 인식하고 우선 인용합니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bdx-cta-strip">
+          <div>
+            <strong>검토 중인 GEO 진단이나 브랜드 홍보 방향이 있으신가요?</strong>
+            <p>희망하시는 활용 범위와 일정을 남겨주시면 ${b.team || "PR 사업팀"}에서 확인 후 신속히 안내해 드립니다.</p>
+          </div>
+          <div class="bdx-cta-btns">
+            <button type="button" class="bd-btn" onclick="navigate('contact', 'pr')">홍보·마케팅 사업 문의하기</button>
+            ${pickHref ? `<a class="bd-btn ghost" href="${pickHref}" target="_blank" rel="noopener noreferrer">MK Pick 사이트 바로가기 <span aria-hidden="true">↗</span></a>` : ""}
+          </div>
+        </div>
+      </div>
+    </section>`;
+}
+
+function renderPrDemoDetailPage(b) {
+  const total = BUSINESS_DATA.length;
+  const idx = Math.max(0, BUSINESS_DATA.findIndex(item => item.key === b.key));
+  const prevIdx = (idx - 1 + total) % total;
+  const nextIdx = (idx + 1) % total;
+  const prevBiz = BUSINESS_DATA[prevIdx];
+  const nextBiz = BUSINESS_DATA[nextIdx];
+  const fmt2 = n => String(n + 1).padStart(2, "0");
+  const pickHref = serviceHref("mk-pick-geo");
+
+  return `
+    <section class="bda-hero">
+      <div class="container-mk">
+        <div class="bda-meta">
+          <button type="button" class="bd-crumb" onclick="navigate('business')">← 사업 영역</button>
+          <span class="bda-meta-idx cnt-en"><b>${fmt2(idx)}</b> / ${fmt2(total - 1)}</span>
+        </div>
+        <div class="bda-grid">
+          <div>
+            <span class="bd-eng cnt-en">PR · BRAND MARKETING</span>
+            <h1 class="bda-h1">홍보·마케팅</h1>
+          </div>
+          <div class="bda-txt">
+            <p class="bda-slogan">${b.slogan}</p>
+            <p class="bda-sum">${b.summary}</p>
+            <div class="bd-chips">
+              ${b.services.map(s => `<span>${s.title}</span>`).join("")}
+            </div>
+            ${pickHref ? `<div class="bdx-actions">
+              <a class="bd-btn" href="${pickHref}" target="_blank" rel="noopener noreferrer">MK Pick 사이트 바로가기 <span aria-hidden="true">↗</span></a>
+            </div>` : ""}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cnt-sec" aria-labelledby="service-detail-title">
+      <div class="container-mk">
+        <div class="bdx-head bdx-head-row">
+          <h2 class="sec-h2 m-0" id="service-detail-title">${b.serviceHeading || "홍보·마케팅 사업 주요 서비스"}</h2>
+          <a class="bdx-jump" href="#bdx-why-geo" onclick="scrollToService(event, 'bdx-why-geo')">매일경제 GEO를 선택해야 하는 이유 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="cnt-mag">
+          ${b.services.map((service, i) => {
+            const points = service.points || SERVICE_DETAILS[service.key] || [];
+            const sHref = serviceHref(service.key);
+            const isGeo = service.key === "mk-pick-geo";
+            return `
+              <article class="cnt-row" id="service-${service.key}">
+                <div class="cnt-lead">
+                  <span class="no cnt-en">${fmt2(i)}</span>
+                  <h3>${service.title}</h3>
+                  <p>${service.desc}</p>
+                  ${(sHref || isGeo) ? `<div class="cnt-links">
+                    ${sHref ? `<a class="cnt-link primary" href="${sHref}" target="_blank" rel="noopener noreferrer">${service.linkLabel || "MK Pick 사이트 바로가기"} <span aria-hidden="true">↗</span></a>` : ""}
+                    ${isGeo ? `<a class="cnt-link" data-pdf="pick" download="MK_Pick_상품소개서.pdf">MK Pick 상품소개서 다운로드 (PDF) <span aria-hidden="true">↓</span></a>` : ""}
+                  </div>` : ""}
+                </div>
+                <div class="cnt-list">
+                  ${points.map(pt => renderContentPointDemo(pt)).join("")}
+                </div>
+              </article>`;
+          }).join("")}
+        </div>
+      </div>
+    </section>
+
+    ${renderPrWhyGeoSection(b, pickHref)}
+
+    <section class="bdn" aria-label="다른 사업 영역 둘러보기">
+      <div class="container-mk">
+        <div class="bdn-head">
+          <h3>다른 사업 영역 둘러보기</h3>
+          <button type="button" class="bd-crumb" onclick="navigate('business')">사업 영역 전체 보기</button>
+        </div>
+        <div class="bdn-grid">
+          <button type="button" class="bdn-card prev" onclick="navigate('business-detail', '${prevBiz.key}')">
+            <div class="bdn-ph" data-area="${prevBiz.key}" aria-hidden="true"></div>
+            <div>
+              <span class="bdn-dir">← 이전 사업</span>
+              <span class="bdn-title"><span class="cnt-en">${fmt2(prevIdx)}</span>${prevBiz.name.replace(/\s*사업$/, "")}</span>
+              <span class="bdn-sub">${prevBiz.slogan}</span>
+            </div>
+          </button>
+          <button type="button" class="bdn-card next" onclick="navigate('business-detail', '${nextBiz.key}')">
+            <div class="bdn-ph" data-area="${nextBiz.key}" aria-hidden="true"></div>
+            <div>
+              <span class="bdn-dir">다음 사업 →</span>
+              <span class="bdn-title"><span class="cnt-en">${fmt2(nextIdx)}</span>${nextBiz.name.replace(/\s*사업$/, "")}</span>
+              <span class="bdn-sub">${nextBiz.slogan}</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    ${renderDarkCta("pr", "홍보·마케팅 사업에 대해 궁금한 점이 있으신가요?")}
+  `;
+}
+
 function renderBusinessDetailPage() {
   const b = BUSINESS_DATA.find(business => business.key === currentBizKey) || BUSINESS_DATA[0];
   if (b.key === "content") return renderContentDemoDetailPage(b);
+  if (b.key === "pr") return renderPrDemoDetailPage(b);
   const showP1 = document.getElementById("toggleP1")?.checked;
   const p1GuideSection = showP1 ? `
     <section class="section-mk" style="background:var(--accent-soft)">
