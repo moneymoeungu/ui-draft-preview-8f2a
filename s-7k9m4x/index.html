@@ -3195,11 +3195,11 @@ const BUSINESS_DATA = [
     name: "홍보·마케팅 사업",
     team: "PR 사업팀",
     slogan: "기업과 브랜드의 이야기를 미디어로 전합니다.",
-    summary: "MK Pick GEO와 통합 미디어 홍보로 타깃 접점에 맞춘 커뮤니케이션을 설계합니다.",
-    keywords: ["MK Pick GEO", "통합 미디어 홍보"],
+    summary: "통합 미디어 홍보와 MK Pick GEO로 타깃 접점에 맞춘 커뮤니케이션을 설계합니다.",
+    keywords: ["통합 미디어 홍보", "MK Pick GEO"],
     services: [
-      { key: "mk-pick-geo", title: "MK Pick GEO", desc: "GEO 성공 필수 요인을 모두 아우르는 A·B·C 단계 올인원 솔루션으로, 브랜드 웹사이트 진단과 고객 VoC 데이터 분석부터 전용 브랜드관 콘텐츠 게재, AI 인용 노출 모니터링까지 브랜드의 AI 가시성을 극대화합니다.", linkLabel: "MK Pick 사이트 바로가기" },
-      { key: "media-pr", title: "통합 미디어 홍보", desc: "신문·방송·디지털 미디어를 연계해 기업의 핵심 메시지와 성과를 신뢰도 높게 확산합니다." }
+      { key: "media-pr", title: "통합 미디어 홍보", desc: "신문·방송·디지털 미디어를 연계해 기업의 핵심 메시지와 성과를 신뢰도 높게 확산합니다." },
+      { key: "mk-pick-geo", title: "MK Pick GEO", desc: "GEO 성공 필수 요인을 모두 아우르는 A·B·C 단계 올인원 솔루션으로, 브랜드 웹사이트 진단과 고객 VoC 데이터 분석부터 전용 브랜드관 콘텐츠 게재, AI 인용 노출 모니터링까지 브랜드의 AI 가시성을 극대화합니다.", linkLabel: "MK Pick 사이트 바로가기" }
     ],
     artSvg: `<svg viewBox="0 0 120 120" class="w-24 h-24" fill="none" stroke="currentColor" stroke-width="1.5">
       <circle cx="60" cy="60" r="42" stroke="#E1E3E0" class="svg-pulse"/>
@@ -5160,34 +5160,11 @@ function renderPrDemoDetailPage(b) {
           </div>
 
           <div class="pr-proc-wrap">
-            <article class="pr-geo-stage" id="service-mk-pick-geo">
+            ${mediaService ? `
+            <article class="pr-geo-stage" id="service-${mediaService.key}">
               <div class="pr-geo-header ed-float">
                 <div class="pr-geo-title-box">
                   <span class="no cnt-en">01</span>
-                  <h3>${geoService.title}</h3>
-                  <p>${geoService.desc}</p>
-                </div>
-                <div class="cnt-links">
-                  ${pickHref ? `<a class="cnt-link primary" href="${pickHref}" target="_blank" rel="noopener noreferrer">${geoService.linkLabel || "MK Pick 사이트 바로가기"} <span aria-hidden="true">↗</span></a>` : ""}
-                  <a class="cnt-link" data-pdf="pick" download="MK_Pick_상품소개서.pdf">MK Pick 상품소개서 다운로드 (PDF) <span aria-hidden="true">↓</span></a>
-                </div>
-              </div>
-
-              <div class="pr5-rail" role="list" aria-label="MK Pick GEO 5단계 진행 프로세스">
-                ${geoPoints.map((pt, i) => `
-                  <article class="pr5-card ed-float" data-stagger="${i}" role="listitem">
-                    <span class="pr5-num">${String(i + 1).padStart(2, "0")}</span>
-                    <h4>${pt.title}</h4>
-                    ${i < geoPoints.length - 1 ? `<span class="pr5-arrow" aria-hidden="true">${prArrowSvg(12)}</span>` : ""}
-                  </article>`).join("")}
-              </div>
-            </article>
-
-            ${mediaService ? `
-            <article class="pr-geo-stage pr-geo-stage--last" id="service-${mediaService.key}">
-              <div class="pr-geo-header ed-float">
-                <div class="pr-geo-title-box">
-                  <span class="no cnt-en">02</span>
                   <h3>${mediaService.title}</h3>
                   <p>기업의 주요 소식과 핵심 성과를 정리하고, 대상과 메시지에 맞춰 신문·방송·디지털 미디어 접점을 연계해 신뢰도 높게 확산합니다.</p>
                 </div>
@@ -5208,6 +5185,29 @@ function renderPrDemoDetailPage(b) {
                 </article>
               </div>
             </article>` : ""}
+
+            <article class="pr-geo-stage pr-geo-stage--last" id="service-mk-pick-geo">
+              <div class="pr-geo-header ed-float">
+                <div class="pr-geo-title-box">
+                  <span class="no cnt-en">02</span>
+                  <h3>${geoService.title}</h3>
+                  <p>${geoService.desc}</p>
+                </div>
+                <div class="cnt-links">
+                  ${pickHref ? `<a class="cnt-link primary" href="${pickHref}" target="_blank" rel="noopener noreferrer">${geoService.linkLabel || "MK Pick 사이트 바로가기"} <span aria-hidden="true">↗</span></a>` : ""}
+                  <a class="cnt-link" data-pdf="pick" download="MK_Pick_상품소개서.pdf">MK Pick 상품소개서 다운로드 (PDF) <span aria-hidden="true">↓</span></a>
+                </div>
+              </div>
+
+              <div class="pr5-rail" role="list" aria-label="MK Pick GEO 5단계 진행 프로세스">
+                ${geoPoints.map((pt, i) => `
+                  <article class="pr5-card ed-float" data-stagger="${i}" role="listitem">
+                    <span class="pr5-num">${String(i + 1).padStart(2, "0")}</span>
+                    <h4>${pt.title}</h4>
+                    ${i < geoPoints.length - 1 ? `<span class="pr5-arrow" aria-hidden="true">${prArrowSvg(12)}</span>` : ""}
+                  </article>`).join("")}
+              </div>
+            </article>
           </div>
         </div>
       </section>
