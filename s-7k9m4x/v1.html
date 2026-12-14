@@ -1369,6 +1369,304 @@
       .ipf-edge-pulse.is-on { animation: none; }
     }
 
+
+    /* ===== 홍보·마케팅: MK Pick GEO 화살표 프로세스형 레이아웃 3종 & 균형형 통합 미디어 홍보 ===== */
+    .pr-head-controls {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px;
+    }
+    .pr-mode-seg {
+      display: inline-flex; align-items: center; padding: 3px;
+      background: var(--bg-sub); border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+    }
+    .pr-mode-btn {
+      appearance: none; border: 0; background: transparent; cursor: pointer;
+      font: inherit; font-size: 12.5px; font-weight: 600; color: var(--muted);
+      padding: 6px 14px; border-radius: 999px;
+      transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+    .pr-mode-btn:hover { color: var(--text); }
+    .pr-mode-btn[aria-pressed="true"] {
+      background: var(--guide-card, #fff); color: var(--text); font-weight: 800;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .pr-proc-wrap {
+      border-top: 2px solid var(--text);
+    }
+    .pr-geo-stage {
+      padding: 36px 0 42px;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 100px;
+    }
+    .pr-geo-header {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 18px 28px; flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .pr-geo-title-box { max-width: 64ch; }
+    .pr-geo-title-box .no {
+      display: block; font-size: 13px; font-weight: 800; color: var(--accent); margin-bottom: 8px;
+    }
+    .pr-geo-title-box h3 {
+      margin: 0 0 10px; font-size: clamp(24px, 2.6vw, 30px); font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.25; color: var(--text);
+    }
+    .pr-geo-title-box p {
+      margin: 0; font-size: 15px; line-height: 1.7; color: var(--muted);
+    }
+    .pr-geo-header .cnt-links { margin-top: 0; }
+
+    /* [시안 1: pipeline3] A → B → C 가로 3단 파이프라인 */
+    .pr-pipe3 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr) 40px minmax(0, 1.16fr);
+      align-items: stretch;
+    }
+    .pr-pipe-card {
+      background: var(--bg-sub);
+      border: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
+      border-top: 3px solid var(--text);
+      border-radius: 0 0 16px 16px;
+      padding: 24px 22px 22px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .pr-pipe-card.is-step-c {
+      background: color-mix(in srgb, var(--accent) 4.5%, var(--guide-card, var(--bg)));
+      border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+      border-top: 3px solid var(--accent);
+    }
+    .pr-pipe-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .pr-step-pill {
+      display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em;
+      background: var(--text); color: var(--bg);
+    }
+    .pr-pipe-card.is-step-c .pr-step-pill {
+      background: linear-gradient(90deg, #FF7A00 0%, #E55204 100%); color: #fff;
+    }
+    .pr-step-subtag {
+      font-size: 12px; font-weight: 700; color: var(--muted);
+    }
+    .pr-pipe-card.is-step-c .pr-step-subtag { color: var(--accent); }
+    .pr-pipe-card h4 {
+      margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.34; color: var(--text);
+    }
+    .pr-pipe-list {
+      list-style: none; margin: 0; padding: 14px 0 0;
+      border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .pr-pipe-list li {
+      position: relative; padding-left: 14px;
+    }
+    .pr-pipe-list li::before {
+      content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px;
+      border-radius: 999px; background: var(--accent);
+    }
+    .pr-pipe-list strong {
+      display: block; font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 2px;
+    }
+    .pr-pipe-list span {
+      display: block; font-size: 13px; line-height: 1.58; color: var(--muted);
+    }
+    .pr-arrow-connector {
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .pr-arrow-connector::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 50%;
+      height: 1.5px; background: color-mix(in srgb, var(--accent) 45%, var(--line));
+    }
+    .pr-arrow-circle {
+      position: relative; z-index: 1;
+      width: 28px; height: 28px; border-radius: 999px;
+      background: linear-gradient(90deg, #FF7A00 0%, #E55204 100%);
+      color: #fff; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(229, 82, 4, 0.22);
+    }
+
+    /* [시안 2: flow5] 01 → 02 → 03 → 04 → 05 연속 화살표 플로우 */
+    .pr-flow5-rail {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
+      position: relative;
+    }
+    .pr-flow5-item {
+      position: relative;
+      background: var(--guide-card, var(--bg));
+      border: 1px solid color-mix(in srgb, var(--line) 92%, transparent);
+      border-radius: 16px; padding: 20px 18px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+    .pr-flow5-item:hover {
+      border-color: var(--accent); transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(23, 24, 23, 0.06);
+    }
+    .pr-flow5-item.is-core {
+      background: color-mix(in srgb, var(--accent) 4%, var(--guide-card, var(--bg)));
+      border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+    }
+    .pr-flow5-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .pr-flow5-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 999px;
+      font-size: 12px; font-weight: 800;
+      background: var(--bg-sub); color: var(--text);
+      border: 1px solid var(--line);
+    }
+    .pr-flow5-item.is-core .pr-flow5-num {
+      background: linear-gradient(90deg, #FF7A00 0%, #E55204 100%);
+      color: #fff; border-color: transparent;
+    }
+    .pr-flow5-step {
+      font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.03em;
+    }
+    .pr-flow5-item h4 {
+      margin: 2px 0 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.35; color: var(--text);
+    }
+    .pr-flow5-item p {
+      margin: 0; font-size: 13px; line-height: 1.62; color: var(--muted);
+    }
+    .pr-flow5-next {
+      position: absolute; right: -14px; top: 50%; transform: translateY(-50%); z-index: 2;
+      width: 22px; height: 22px; border-radius: 999px;
+      background: var(--guide-card, #fff); border: 1.5px solid var(--accent);
+      color: var(--accent); display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    /* [시안 3: steptab] 컴팩트 화살표 스텝 네비게이터 + 가로 상세 보드 */
+    .pr-steptab-nav {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr) 32px minmax(0, 1fr);
+      align-items: center; margin-bottom: 16px;
+    }
+    .pr-steptab-btn {
+      appearance: none; width: 100%; cursor: pointer; text-align: left; font: inherit;
+      padding: 16px 18px; border-radius: 14px;
+      background: var(--bg-sub);
+      border: 1.5px solid color-mix(in srgb, var(--line) 90%, transparent);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+    .pr-steptab-btn:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+    .pr-steptab-btn[aria-selected="true"] {
+      background: var(--guide-card, var(--bg));
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(229, 82, 4, 0.1);
+    }
+    .pr-steptab-kicker {
+      display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+      color: var(--muted); margin-bottom: 3px;
+    }
+    .pr-steptab-btn[aria-selected="true"] .pr-steptab-kicker { color: var(--accent); }
+    .pr-steptab-label {
+      display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: var(--text);
+    }
+    .pr-steptab-dot {
+      width: 24px; height: 24px; border-radius: 999px; flex: none;
+      background: var(--guide-card, var(--bg)); border: 1px solid var(--line);
+      color: var(--muted); font-size: 11.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .pr-steptab-btn[aria-selected="true"] .pr-steptab-dot {
+      background: linear-gradient(90deg, #FF7A00 0%, #E55204 100%);
+      color: #fff; border-color: transparent;
+    }
+    .pr-steptab-arrow {
+      display: flex; align-items: center; justify-content: center; color: var(--accent);
+    }
+    .pr-steptab-panel {
+      background: var(--bg-sub);
+      border: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
+      border-radius: 16px; padding: 22px 24px;
+    }
+    .pr-steptab-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+    }
+    .pr-steptab-subcard {
+      background: var(--guide-card, var(--bg));
+      border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px; padding: 18px 18px 16px;
+    }
+    .pr-steptab-subcard span {
+      display: block; font-size: 11.5px; font-weight: 800; color: var(--accent); margin-bottom: 5px;
+    }
+    .pr-steptab-subcard h5 {
+      margin: 0 0 6px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: var(--text);
+    }
+    .pr-steptab-subcard p {
+      margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--muted);
+    }
+
+    /* 02 통합 미디어 홍보 — 하단 균형형 2단 가로 밴드 */
+    .pr-media-band {
+      padding: 36px 0 8px;
+      display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+      gap: 28px 56px; align-items: start;
+      scroll-margin-top: 100px;
+    }
+    .pr-media-lead .no {
+      display: block; font-size: 13px; font-weight: 800; color: var(--accent); margin-bottom: 8px;
+    }
+    .pr-media-lead h3 {
+      margin: 0 0 10px; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: var(--text);
+    }
+    .pr-media-lead p {
+      margin: 0; font-size: 15px; line-height: 1.7; color: var(--muted);
+    }
+    .pr-media-card {
+      background: var(--bg-sub);
+      border: 1px solid color-mix(in srgb, var(--line) 88%, transparent);
+      border-radius: 16px; padding: 22px 24px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .pr-media-card h4 {
+      margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text);
+    }
+    .pr-media-card p {
+      margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted);
+    }
+    .pr-media-chips {
+      display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px;
+    }
+    .pr-media-chips span {
+      font-size: 12px; font-weight: 700; color: var(--text);
+      background: var(--guide-card, var(--bg));
+      border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+      padding: 5px 12px; border-radius: 999px;
+    }
+
+    @media (max-width: 1024px) {
+      .pr-pipe3 { grid-template-columns: 1fr; gap: 0; }
+      .pr-arrow-connector { height: 34px; }
+      .pr-arrow-connector::before {
+        left: 50%; right: auto; top: 0; bottom: 0; width: 1.5px; height: auto;
+      }
+      .pr-arrow-circle svg { transform: rotate(90deg); }
+
+      .pr-flow5-rail { grid-template-columns: 1fr; gap: 16px; }
+      .pr-flow5-next {
+        right: auto; left: 50%; top: auto; bottom: -14px;
+        transform: translateX(-50%) rotate(90deg);
+      }
+
+      .pr-steptab-nav { grid-template-columns: 1fr; gap: 8px; }
+      .pr-steptab-arrow svg { transform: rotate(90deg); }
+      .pr-steptab-grid { grid-template-columns: 1fr; gap: 12px; }
+
+      .pr-media-band { grid-template-columns: 1fr; gap: 18px; padding-top: 28px; }
+    }
+    @media (max-width: 640px) {
+      .pr-head-controls { width: 100%; justify-content: space-between; }
+      .pr-mode-seg { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .pr-mode-btn { padding: 7px 6px; font-size: 11.5px; text-align: center; white-space: nowrap; }
+    }
+
     /* Section 4: 다른 사업 영역 둘러보기 (Prev / Next) */
     .bdn { padding: 80px 0; background: var(--bg-sub); border-bottom: 1px solid var(--line); }
     .bdn-head {
@@ -3805,6 +4103,211 @@ function renderContentDemoDetailPage(b) {
 }
 
 
+
+const VALID_PR_MODES = new Set(["pipeline3", "flow5", "steptab"]);
+let currentPrProcessMode = (() => {
+  const q = new URLSearchParams(location.search).get("prlayout");
+  if (VALID_PR_MODES.has(q)) return q;
+  try {
+    const saved = localStorage.getItem("mkbiz.pr.process.mode");
+    if (VALID_PR_MODES.has(saved)) return saved;
+  } catch {}
+  return "pipeline3";
+})();
+let currentPrStepTab = 0;
+
+const PR_STEP_TAB_DATA = [
+  {
+    step: "STEP A · 진단",
+    shortTitle: "브랜드 웹사이트 SEO·GEO 진단",
+    dot: "A",
+    cards: [
+      { tag: "A-1 · SEO 컨설팅", title: "종합 SEO 진단 및 개선 가이드", desc: "기업 웹사이트의 검색 최적화 현황을 정밀 진단하고 항목별 기술·구조 개선 가이드를 제공합니다." },
+      { tag: "A-2 · GEO 질문 설계", title: "고객 여정별 AI 질문 추출", desc: "잠재 고객이 생성형 AI에게 실제로 묻는 탐색·비교 질문을 고객 여정 단계별로 도출합니다." },
+      { tag: "A-3 · AI 점수 측정", title: "AI 모델별 최적화 점수 & FAQ", desc: "주요 AI 모델별 브랜드 가시성 점수를 측정하고 콘텐츠 개선안과 핵심 FAQ를 추출합니다." }
+    ]
+  },
+  {
+    step: "STEP B · 분석",
+    shortTitle: "브랜드 VoC 데이터 분석",
+    dot: "B",
+    cards: [
+      { tag: "B-1 · 멀티채널 수집", title: "12개 세그먼트 VoC 크롤링", desc: "12개 오디언스 세그먼트의 실제 고객 목소리(VoC)를 멀티채널 데이터에서 폭넓게 수집합니다." },
+      { tag: "B-2 · 경쟁 인사이트", title: "USP · 경쟁사 · 정보 경로 분석", desc: "자사 핵심 강점(USP)과 경쟁사 포지셔닝을 비교하고 고객의 정보 획득 경로를 심층 분석합니다." },
+      { tag: "B-3 · 키워드 트렌드", title: "고객 FAQ 자동 생성 · 500+ 키워드", desc: "GEO에 즉시 활용 가능한 고객 FAQ를 자동 생성하고 500개 이상의 핵심 키워드 트렌드를 분석합니다." }
+    ]
+  },
+  {
+    step: "STEP C · 게재 & 성과",
+    shortTitle: "MK Pick 게재 · AI 모니터링",
+    dot: "C",
+    cards: [
+      { tag: "C-1 · 콘텐츠 생성", title: "GEO 최적화 콘텐츠 생성", desc: "MK NewsEditor로 생성형 AI가 신뢰하고 인용하기 좋아하는 구조의 기사형 브랜드 콘텐츠를 제작합니다." },
+      { tag: "C-2 · 브랜드관 구축", title: "MK Pick 게재", desc: "기업 전용 브랜드관을 개설해 콘텐츠를 게재합니다. AI 검색엔진이 신뢰하는 매일경제 도메인에 공식 정보 채널을 구축합니다." },
+      { tag: "C-3 · 성과 추적", title: "AI 인용 노출 모니터링", desc: "ChatGPT·Gemini 기반 AI 답변 인용 빈도를 모니터링하고, AI 노출 성과를 확인할 수 있는 전용 대시보드를 제공합니다." }
+    ]
+  }
+];
+
+function prArrowSvg(size = 14) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>`;
+}
+
+function renderPrStepTabPanel() {
+  const active = PR_STEP_TAB_DATA[currentPrStepTab] || PR_STEP_TAB_DATA[0];
+  return `
+    <div class="pr-steptab-grid">
+      ${active.cards.map(c => `
+        <article class="pr-steptab-subcard">
+          <span>${escapeMarkup(c.tag)}</span>
+          <h5>${escapeMarkup(c.title)}</h5>
+          <p>${escapeMarkup(c.desc)}</p>
+        </article>`).join("")}
+    </div>`;
+}
+
+function selectPrStepTab(idx) {
+  currentPrStepTab = idx;
+  const panel = document.getElementById("pr-steptab-panel");
+  if (panel) panel.innerHTML = renderPrStepTabPanel();
+  document.querySelectorAll(".pr-steptab-btn").forEach((btn, i) => {
+    btn.setAttribute("aria-selected", String(i === idx));
+  });
+}
+
+function renderPrGeoProcessBody(geoService) {
+  const points = geoService?.points || SERVICE_DETAILS["mk-pick-geo"] || [];
+  if (currentPrProcessMode === "flow5") {
+    return `
+      <div class="pr-flow5-rail" role="list" aria-label="MK Pick GEO 5단계 진행 프로세스">
+        ${points.map((pt, i) => `
+          <article class="pr-flow5-item${i >= 3 ? " is-core" : ""}" role="listitem">
+            <div class="pr-flow5-head">
+              <span class="pr-flow5-num cnt-en">${String(i + 1).padStart(2, "0")}</span>
+              <span class="pr-flow5-step">${escapeMarkup(pt.step || ("STEP " + (i + 1)))}</span>
+            </div>
+            <h4>${pt.title}</h4>
+            <p>${pt.text}</p>
+            ${i < points.length - 1 ? `<span class="pr-flow5-next" aria-hidden="true">${prArrowSvg(12)}</span>` : ""}
+          </article>`).join("")}
+      </div>`;
+  }
+
+  if (currentPrProcessMode === "steptab") {
+    return `
+      <div class="pr-steptab-wrap">
+        <div class="pr-steptab-nav" role="tablist" aria-label="MK Pick GEO 단계별 솔루션">
+          ${PR_STEP_TAB_DATA.map((st, i) => `
+            <button type="button" role="tab" class="pr-steptab-btn" aria-selected="${i === currentPrStepTab}"
+              onmouseenter="selectPrStepTab(${i})"
+              onfocus="selectPrStepTab(${i})"
+              onclick="selectPrStepTab(${i})">
+              <div>
+                <span class="pr-steptab-kicker">${escapeMarkup(st.step)}</span>
+                <span class="pr-steptab-label">${escapeMarkup(st.shortTitle)}</span>
+              </div>
+              <span class="pr-steptab-dot cnt-en">${st.dot}</span>
+            </button>
+            ${i < PR_STEP_TAB_DATA.length - 1 ? `<div class="pr-steptab-arrow" aria-hidden="true">${prArrowSvg(18)}</div>` : ""}`).join("")}
+        </div>
+        <div class="pr-steptab-panel" id="pr-steptab-panel" role="tabpanel">
+          ${renderPrStepTabPanel()}
+        </div>
+      </div>`;
+  }
+
+  // 기본값: pipeline3 (A → B → C 가로 3단 파이프라인)
+  return `
+    <div class="pr-pipe3" role="list" aria-label="MK Pick GEO A·B·C 올인원 파이프라인">
+      <article class="pr-pipe-card" role="listitem">
+        <div class="pr-pipe-top">
+          <span class="pr-step-pill cnt-en">STEP A</span>
+          <span class="pr-step-subtag">진단 · 컨설팅</span>
+        </div>
+        <h4>브랜드 웹사이트 SEO·GEO 진단</h4>
+        <ul class="pr-pipe-list">
+          <li>
+            <strong>종합 SEO 컨설팅</strong>
+            <span>웹사이트 검색 최적화 정밀 진단 및 항목별 개선 가이드 제공</span>
+          </li>
+          <li>
+            <strong>GEO 질문 · 점수 진단</strong>
+            <span>고객 여정별 AI 질문 추출 및 AI 모델별 최적화 점수 측정</span>
+          </li>
+          <li>
+            <strong>콘텐츠 개선 설계</strong>
+            <span>AI 인용 구조를 반영한 콘텐츠 개선안 및 핵심 FAQ 추출</span>
+          </li>
+        </ul>
+      </article>
+
+      <div class="pr-arrow-connector" aria-hidden="true">
+        <span class="pr-arrow-circle">${prArrowSvg(14)}</span>
+      </div>
+
+      <article class="pr-pipe-card" role="listitem">
+        <div class="pr-pipe-top">
+          <span class="pr-step-pill cnt-en">STEP B</span>
+          <span class="pr-step-subtag">고객 데이터 분석</span>
+        </div>
+        <h4>브랜드 VoC 데이터 분석</h4>
+        <ul class="pr-pipe-list">
+          <li>
+            <strong>멀티채널 VoC 크롤링</strong>
+            <span>12개 오디언스 세그먼트를 멀티채널 데이터에서 수집</span>
+          </li>
+          <li>
+            <strong>상세 분석 & 인사이트</strong>
+            <span>USP·경쟁사 비교 및 고객 정보 획득 경로 심층 분석</span>
+          </li>
+          <li>
+            <strong>FAQ · 500+ 키워드 분석</strong>
+            <span>GEO 맞춤 고객 FAQ 자동 생성 및 500+ 키워드 트렌드 분석</span>
+          </li>
+        </ul>
+      </article>
+
+      <div class="pr-arrow-connector" aria-hidden="true">
+        <span class="pr-arrow-circle">${prArrowSvg(14)}</span>
+      </div>
+
+      <article class="pr-pipe-card is-step-c" role="listitem">
+        <div class="pr-pipe-top">
+          <span class="pr-step-pill cnt-en">STEP C</span>
+          <span class="pr-step-subtag">게재 · 성과 모니터링</span>
+        </div>
+        <h4>MK Pick 브랜드관 게재 & AI 모니터링</h4>
+        <ul class="pr-pipe-list">
+          <li>
+            <strong>GEO 최적화 콘텐츠 생성</strong>
+            <span>MK NewsEditor로 AI가 인용하기 좋아하는 구조의 브랜드 콘텐츠 제작</span>
+          </li>
+          <li>
+            <strong>MK Pick 게재</strong>
+            <span>기업 전용 브랜드관을 개설해 콘텐츠를 게재합니다. (매경 도메인 공식 정보 채널 구축)</span>
+          </li>
+          <li>
+            <strong>AI 인용 노출 모니터링</strong>
+            <span>ChatGPT·Gemini 기반 AI 답변 인용 빈도 모니터링 및 전용 대시보드 제공</span>
+          </li>
+        </ul>
+      </article>
+    </div>`;
+}
+
+function switchPrProcessMode(mode) {
+  if (!VALID_PR_MODES.has(mode)) return;
+  currentPrProcessMode = mode;
+  try { localStorage.setItem("mkbiz.pr.process.mode", mode); } catch {}
+  const b = BUSINESS_DATA.find(item => item.key === "pr");
+  const geoService = b?.services?.find(s => s.key === "mk-pick-geo");
+  const bodyEl = document.getElementById("pr-geo-process-body");
+  if (bodyEl) bodyEl.innerHTML = renderPrGeoProcessBody(geoService);
+  document.querySelectorAll(".pr-mode-btn").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.prmode === mode));
+  });
+}
+
 function renderPrWhyGeoSection(b, pickHref) {
   return `
     <section class="cnt-faq-sec geo-why-sec" id="bdx-why-geo" tabindex="-1" aria-labelledby="geo-why-title">
@@ -3980,29 +4483,57 @@ function renderPrDemoDetailPage(b) {
       <div class="container-mk">
         <div class="bdx-head bdx-head-row">
           <h2 class="sec-h2 m-0" id="service-detail-title">${b.serviceHeading || "홍보·마케팅 사업 주요 서비스"}</h2>
-          <a class="bdx-jump" href="#bdx-why-geo" onclick="scrollToService(event, 'bdx-why-geo')">매일경제 GEO를 선택해야 하는 이유 <span aria-hidden="true">↓</span></a>
+          <div class="pr-head-controls">
+            <div class="pr-mode-seg" role="group" aria-label="MK Pick GEO 프로세스 레이아웃 비교">
+              <button type="button" class="pr-mode-btn" data-prmode="pipeline3" aria-pressed="${currentPrProcessMode === "pipeline3"}" onclick="switchPrProcessMode('pipeline3')">3단계 파이프라인</button>
+              <button type="button" class="pr-mode-btn" data-prmode="flow5" aria-pressed="${currentPrProcessMode === "flow5"}" onclick="switchPrProcessMode('flow5')">5단계 연속 플로우</button>
+              <button type="button" class="pr-mode-btn" data-prmode="steptab" aria-pressed="${currentPrProcessMode === "steptab"}" onclick="switchPrProcessMode('steptab')">컴팩트 스텝 탭</button>
+            </div>
+            <a class="bdx-jump" href="#bdx-why-geo" onclick="scrollToService(event, 'bdx-why-geo')">매일경제 GEO를 선택해야 하는 이유 <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
-        <div class="cnt-mag">
-          ${b.services.map((service, i) => {
-            const points = service.points || SERVICE_DETAILS[service.key] || [];
-            const sHref = serviceHref(service.key);
-            const isGeo = service.key === "mk-pick-geo";
+
+        <div class="pr-proc-wrap">
+          ${(() => {
+            const geoService = b.services.find(s => s.key === "mk-pick-geo") || b.services[0];
+            const mediaService = b.services.find(s => s.key === "media-pr") || b.services[1];
+            const mediaPt = (mediaService?.points || SERVICE_DETAILS["media-pr"] || [])[0];
             return `
-              <article class="cnt-row" id="service-${service.key}">
-                <div class="cnt-lead">
-                  <span class="no cnt-en">${fmt2(i)}</span>
-                  <h3>${service.title}</h3>
-                  <p>${service.desc}</p>
-                  ${(sHref || isGeo) ? `<div class="cnt-links">
-                    ${sHref ? `<a class="cnt-link primary" href="${sHref}" target="_blank" rel="noopener noreferrer">${service.linkLabel || "MK Pick 사이트 바로가기"} <span aria-hidden="true">↗</span></a>` : ""}
-                    ${isGeo ? `<a class="cnt-link" data-pdf="pick" download="MK_Pick_상품소개서.pdf">MK Pick 상품소개서 다운로드 (PDF) <span aria-hidden="true">↓</span></a>` : ""}
-                  </div>` : ""}
+              <article class="pr-geo-stage" id="service-mk-pick-geo">
+                <div class="pr-geo-header">
+                  <div class="pr-geo-title-box">
+                    <span class="no cnt-en">01 · ALL-IN-ONE GEO SOLUTION</span>
+                    <h3>${geoService.title}</h3>
+                    <p>${geoService.desc}</p>
+                  </div>
+                  <div class="cnt-links">
+                    ${pickHref ? `<a class="cnt-link primary" href="${pickHref}" target="_blank" rel="noopener noreferrer">${geoService.linkLabel || "MK Pick 사이트 바로가기"} <span aria-hidden="true">↗</span></a>` : ""}
+                    <a class="cnt-link" data-pdf="pick" download="MK_Pick_상품소개서.pdf">MK Pick 상품소개서 다운로드 (PDF) <span aria-hidden="true">↓</span></a>
+                  </div>
                 </div>
-                <div class="cnt-list">
-                  ${points.map(pt => renderContentPointDemo(pt)).join("")}
+                <div id="pr-geo-process-body">
+                  ${renderPrGeoProcessBody(geoService)}
                 </div>
-              </article>`;
-          }).join("")}
+              </article>
+
+              ${mediaService ? `
+              <article class="pr-media-band" id="service-${mediaService.key}">
+                <div class="pr-media-lead">
+                  <span class="no cnt-en">02 · INTEGRATED MEDIA PR</span>
+                  <h3>${mediaService.title}</h3>
+                  <p>${mediaService.desc}</p>
+                </div>
+                <div class="pr-media-card">
+                  <h4>${mediaPt ? mediaPt.title : "메시지와 채널 설계"}</h4>
+                  <p>${mediaPt ? mediaPt.text : "기업 소식과 주요 성과를 정리하고, 대상과 메시지에 맞는 신문·방송·디지털 접점을 구성합니다."}</p>
+                  <div class="pr-media-chips">
+                    <span>매일경제 신문 지면</span>
+                    <span>방송 미디어 연계</span>
+                    <span>디지털 타깃 확산</span>
+                  </div>
+                </div>
+              </article>` : ""}`;
+          })()}
         </div>
       </div>
     </section>
@@ -4369,7 +4900,7 @@ function revealOnScroll(root) {
   const selector = "h1,h2,h3,h4,p,dt,dd,label,form fieldset,form > div,.model-map,.directory-services li,.directory-name,.directory-summary,.business-case,.business-lead,.service-points li,.profile-links,.brand-strip-header,.service-actions,.case-jump";
   const candidates = [...root.querySelectorAll(selector)];
   for (const block of candidates) {
-    if (block.closest(".cf-card,.brand-track,.cnt-track,details,.ipf-board,.model-map > *") || block.parentElement.closest(selector)) continue;
+    if (block.closest(".cf-card,.brand-track,.cnt-track,details,.ipf-board,.pr-proc-wrap,.model-map > *") || block.parentElement.closest(selector)) continue;
     block.classList.add("reveal-pending");
     sectionObserver.observe(block);
   }
